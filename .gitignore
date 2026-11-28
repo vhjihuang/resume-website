@@ -20,6 +20,11 @@ playwright-report/
 test-results/
 playwright/.cache/
 
+# 本地工具产物与素材（不进仓库）
+.trae-html-share-packages/
+assets/
+pnpm-workspace.yaml
+
 # 环境变量和本地配置
 .env
 .env.local
