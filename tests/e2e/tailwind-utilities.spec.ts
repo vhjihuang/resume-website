@@ -125,3 +125,81 @@ test.describe('色温统一为暖灰', () => {
     }
   })
 })
+
+/**
+ * 色相正确不等于能看清：首屏主按钮曾同时带 bg-inverse-surface 与 dark:text-ink，
+ * 深色下前后景算出同一个颜色，文字实际不可见，而上面的色温断言照样通过。
+ * 这条用例按 WCAG AA 校验前景与背景的对比度。
+ */
+const parseColor = (value: string) => {
+  const [r, g, b, a = 1] = (value.match(/[\d.]+/g) ?? []).map(Number)
+  return { r, g, b, a }
+}
+
+/** 元素自身背景透明时向上找，直到拿到不透明的背景色 */
+const effectiveBackground = (target: Locator) =>
+  target.evaluate((element) => {
+    let node: Element | null = element
+    while (node) {
+      const value = getComputedStyle(node).backgroundColor
+      const parts = value.match(/[\d.]+/g) ?? []
+      const alpha = parts.length === 4 ? Number(parts[3]) : 1
+      if (parts.length >= 3 && alpha > 0.95) return value
+      node = node.parentElement
+    }
+    return 'rgb(255, 255, 255)'
+  })
+
+const relativeLuminance = ({ r, g, b }: { r: number; g: number; b: number }) => {
+  const toLinear = (channel: number) => {
+    const ratio = channel / 255
+    return ratio <= 0.03928 ? ratio / 12.92 : ((ratio + 0.055) / 1.055) ** 2.4
+  }
+  return 0.2126 * toLinear(r) + 0.7152 * toLinear(g) + 0.0722 * toLinear(b)
+}
+
+const contrastRatio = (foreground: string, background: string) => {
+  const front = relativeLuminance(parseColor(foreground))
+  const back = relativeLuminance(parseColor(background))
+  const [lighter, darker] = front > back ? [front, back] : [back, front]
+  return (lighter + 0.05) / (darker + 0.05)
+}
+
+const READABLE_TARGETS = [
+  ['首屏主按钮', 'section#top a[href="#about-me"]'],
+  ['首屏邮箱按钮', 'section#top a[href^="mailto:"]'],
+  ['导航标识', 'a[href="#top"]'],
+  ['项目标题', '#projects article h3']
+] as const
+
+test.describe('前景与背景的对比度', () => {
+  for (const scheme of ['亮色', '深色'] as const) {
+    test(`${scheme}主题达到 WCAG AA`, async ({ page }) => {
+      if (scheme === '深色') {
+        await page.addInitScript(() => localStorage.setItem('theme', 'dark'))
+      }
+      await page.goto('/')
+      await expect(page.locator('#projects article').first()).toBeVisible({ timeout: 30_000 })
+
+      for (const [label, selector] of READABLE_TARGETS) {
+        const target = page.locator(selector).first()
+        const { color, fontSize, fontWeight } = await target.evaluate((element) => {
+          const style = getComputedStyle(element)
+          return {
+            color: style.color,
+            fontSize: Number.parseFloat(style.fontSize),
+            fontWeight: Number(style.fontWeight)
+          }
+        })
+        const background = await effectiveBackground(target)
+        const ratio = contrastRatio(color, background)
+        // 大字号（≥24px，或 ≥18.66px 且加粗）按 WCAG AA 允许 3:1，其余要求 4.5:1
+        const isLarge = fontSize >= 24 || (fontSize >= 18.66 && fontWeight >= 700)
+        expect(
+          ratio,
+          `${label} 对比度仅 ${ratio.toFixed(2)}:1（前景 ${color} / 背景 ${background}）`
+        ).toBeGreaterThanOrEqual(isLarge ? 3 : 4.5)
+      }
+    })
+  }
+})
