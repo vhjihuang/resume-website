@@ -36,6 +36,10 @@ jobs:
       - name: 🔍 Lint and typecheck
         run: pnpm lint && pnpm typecheck
 
+      # 必须排在 build:gh 之前：test:e2e 的 webServer 会以 base=/ 重新构建 dist
+      - name: ✅ E2E guardrails
+        run: pnpm test:e2e
+
       - name: 🔧 Build project
         run: pnpm run build:gh
 

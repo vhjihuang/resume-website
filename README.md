@@ -33,7 +33,10 @@ pnpm run dev
 ```sh
 pnpm run lint       # ESLint（flat config）
 pnpm run typecheck  # vue-tsc 类型检查
+pnpm run test:e2e   # Playwright：Tailwind 类是否真的生成、色温是否统一、首屏与交互回归
 ```
+
+`test:e2e` 使用本机已安装的 Chrome（不下载 Playwright 自带浏览器），会自动完成构建并启动预览服务。
 
 ## 构建
 
