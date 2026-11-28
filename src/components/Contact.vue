@@ -62,7 +62,7 @@ const visibleSocialLinks = computed(() => socialLinks.filter(link => link.url))
           <div class="mt-12 flex flex-wrap items-center gap-3">
             <a
               href="#about-me"
-              class="rounded-full bg-inverse-surface px-6 py-3 text-body font-medium text-inverse transition-transform hover:-translate-y-1 dark:text-ink"
+              class="rounded-full bg-inverse-surface px-6 py-3 text-body font-medium text-inverse transition-transform hover:-translate-y-1"
             >
               {{ t('getToKnowMe') }}
             </a>
