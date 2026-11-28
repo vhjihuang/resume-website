@@ -1,58 +1,89 @@
-<script setup>
-import { ref, onMounted, onUnmounted } from 'vue'
-import { useMyI18n } from '@/composables/useMyI18n';
-const { i18n } = useMyI18n();
-const props = defineProps({
-  text: { type: String, required: true },
-  speed: { type: Number, default: 100 },
-  infinite: { type: Boolean, default: false }
-})
+<script setup lang="ts">
+import { onBeforeUnmount, ref, watch } from 'vue'
+import { useMyI18n } from '@/composables/useMyI18n'
 
+const props = withDefaults(
+  defineProps<{
+    text: string
+    speed?: number
+    infinite?: boolean
+  }>(),
+  { speed: 80, infinite: false }
+)
+
+const { t, locale } = useMyI18n()
 const displayText = ref('')
-let timer = null
-let isDeleting = false
-let index = 0
+let timer: ReturnType<typeof setTimeout> | undefined
+let deleting = false
 
-function type() {
-  const fullText = i18n.t(`${props.text}`)
-  const current = isDeleting 
-    ? fullText.substring(0, displayText.value.length - 1)
-    : fullText.substring(0, displayText.value.length + 1)
-
-  displayText.value = current
-
-  if (!isDeleting && current === fullText) {
-    if (props.infinite) {
-      setTimeout(() => (isDeleting = true), 2000)
-    }
-  } else if (isDeleting && current === '') {
-    isDeleting = false
-    index = (index + 1) % props.text.length
-  }
-
-  const delay = isDeleting ? props.speed / 2 : props.speed
-  timer = setTimeout(type, delay)
+function stop() {
+  if (timer) clearTimeout(timer)
+  timer = undefined
 }
 
-onMounted(type)
-onUnmounted(() => clearTimeout(timer))
+function run() {
+  stop()
+  displayText.value = ''
+  deleting = false
+
+  const fullText = t(props.text)
+  const step = () => {
+    if (deleting) {
+      displayText.value = fullText.slice(0, Math.max(0, displayText.value.length - 1))
+      if (displayText.value.length === 0) {
+        deleting = false
+        timer = setTimeout(step, 600)
+        return
+      }
+    } else {
+      displayText.value = fullText.slice(0, displayText.value.length + 1)
+      if (displayText.value.length === fullText.length) {
+        if (!props.infinite) return
+        deleting = true
+        timer = setTimeout(step, 2400)
+        return
+      }
+    }
+    timer = setTimeout(step, deleting ? props.speed / 2 : props.speed)
+  }
+
+  step()
+}
+
+watch([() => props.text, locale], run, { immediate: true })
+
+onBeforeUnmount(stop)
 </script>
 
 <template>
-  <span class="type-effect">
-    {{ displayText }}
-    <span class="cursor">|</span>
+  <!-- 用不可见的完整文案占位，打字过程中高度不随行数变化 -->
+  <span class="grid">
+    <span class="invisible col-start-1 row-start-1" aria-hidden="true">{{ t(text) }}|</span>
+    <span class="col-start-1 row-start-1" aria-hidden="true">
+      {{ displayText }}<span class="cursor">|</span>
+    </span>
+    <span class="sr-only">{{ t(text) }}</span>
   </span>
 </template>
 
-<style>
+<style scoped>
 .cursor {
-  animation: blink 1s infinite;
-  opacity: 1;
+  animation: blink 1.1s steps(2, start) infinite;
 }
 
 @keyframes blink {
-  0%, 100% { opacity: 1 }
-  50% { opacity: 0 }
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor {
+    animation: none;
+  }
 }
 </style>

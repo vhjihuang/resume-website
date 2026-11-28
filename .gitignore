@@ -15,6 +15,11 @@ out/
 coverage/
 .cache/
 
+# Playwright
+playwright-report/
+test-results/
+playwright/.cache/
+
 # 环境变量和本地配置
 .env
 .env.local

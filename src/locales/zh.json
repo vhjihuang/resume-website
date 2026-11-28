@@ -1,26 +1,122 @@
 {
   "menu": {
-    "projects": "项目",
-    "resume": "简历",
     "about": "关于",
-    "skills": "技术",
+    "skills": "技能",
+    "projects": "项目",
     "contact": "联系"
   },
-  "name": "黄豪杰",
-  "resume": "简历",
-  "getToKnowMe": "认识我",
-  "personal": {
-    "tagline": "热衷于用技术改变世界。"
+  "actions": {
+    "toggleTheme": "切换主题",
+    "toggleLanguage": "Switch to English",
+    "openMenu": "打开菜单",
+    "closeMenu": "关闭菜单",
+    "viewRepo": "仓库",
+    "viewSite": "在线访问"
   },
+  "name": "黄豪杰",
+  "role": "前端工程师",
+  "hero": {
+    "stackLabel": "技术栈",
+    "stackValue": "Vue 3 · TypeScript · Node.js",
+    "focusLabel": "当前在做",
+    "focusValue": "AI 工具的判断层与验收边界",
+    "statusLabel": "状态",
+    "statusValue": "开放软件工程 / AI 工程岗位",
+    "indexLabel": "项目索引"
+  },
+  "personal": {
+    "tagline": "AI 放在判断层，代码收在边界上，只做结果能被验证的工具。"
+  },
+  "getToKnowMe": "认识我",
+  "resume": "简历",
   "about": {
     "title": "关于我",
-    "me": "你好，我是黄豪杰，一名热衷于前端开发的工程师，正在向全栈开发转型。我擅长使用 Vue 3、TypeScript 以及现代 Web 技术，喜欢构建清晰、可扩展且用户友好的应用。目前，我正在深入学习后端技术，希望成为一名全面发展的开发者。我对开源项目充满兴趣，喜欢尝试新工具和框架。在空闲时间，我会开发个人项目，不断打磨技能，探索创新解决方案。"
+    "me": "你好，我是黄豪杰，一名正在向全栈方向走的前端工程师。日常使用 Vue 3、TypeScript 和现代前端工具链，在意界面在规模变大之后是否依然清晰。最近的时间主要花在后端基础和几个小而完整的项目上——数据流必须先站得住，界面才算数。我喜欢开源，最好的学习方式是把东西做出来，然后回头再读一遍代码。"
   },
-  "recentProjects": "近期项目",
-  "skills": "技能",
-  "getInTouch": "联系方式",
-  "jobSeekingStatement": "我目前正在寻找全职软件工程或机器学习的机会！如果您知道有任何职位空缺，如果您有任何问题，或者您只是想和我打个招呼，请随时发送电子邮件至,",
-  "openSource": {
-    "description": "本项目代码已开源，欢迎自由 fork 并创建你的版本。"
+  "skills": {
+    "title": "技能",
+    "groups": {
+      "frontend": "前端工程",
+      "ai": "AI 应用",
+      "backend": "后端与交付"
+    },
+    "items": {
+      "vueTs": {
+        "name": "Vue 3 / TypeScript",
+        "detail": "复杂表格、拖拽映射与类型化 API 层"
+      },
+      "dataUi": {
+        "name": "数据密集界面",
+        "detail": "实时指标、告警与多模块后台"
+      },
+      "tooling": {
+        "name": "工程化",
+        "detail": "Vite、monorepo、ESLint 与 CI"
+      },
+      "llm": {
+        "name": "LLM 接入",
+        "detail": "兼容 OpenAI 协议，结果来源标注为模型、混合或内置"
+      },
+      "agentSkill": {
+        "name": "Agent Skill",
+        "detail": "方法与规则外置成可版本化的 skill，而不是内联进提示词"
+      },
+      "guardrails": {
+        "name": "降级与限流",
+        "detail": "按客户端限流、代理头防伪造，降级结果不伪装成真实输出"
+      },
+      "nodeApi": {
+        "name": "Node.js API",
+        "detail": "Express、NestJS、JWT + Refresh Token"
+      },
+      "dataRealtime": {
+        "name": "数据与实时",
+        "detail": "PostgreSQL、WebSocket、Docker 部署"
+      },
+      "dataBoundary": {
+        "name": "数据边界",
+        "detail": "离线优先，敏感数据不出本机"
+      }
+    }
+  },
+  "projects": {
+    "title": "项目",
+    "intro": "几个我反复在做的项目，下面的数据在构建时取自 GitHub。",
+    "stars": "星标",
+    "updated": "更新于",
+    "languages": "语言",
+    "items": {
+      "smartSheetMate": {
+        "title": "智能表格助手",
+        "summary": "本地优先的 Excel 数据映射工具，把杂乱的源表格清洗后填入标准模板。支持可视化拖拽连线、内置转换流水线（去空格、前后缀拼接、成绩分级、证件号脱敏）以及保留样式的模板写入，全程离线，学生数据不出本机。"
+      },
+      "englishLearning": {
+        "title": "英语学习应用",
+        "summary": "面向中文学习者的离线优先英语训练应用，以 Basic English 850 个核心词为完整范围。用场景对话、例句、朗读、练习与间隔复习构成闭环；先建内容基础设施（规范化导入、Zod 校验、覆盖率报告），再初始化前端。"
+      },
+      "mingziLi": {
+        "title": "名字里 · 起名决策辅助",
+        "summary": "中文起名决策辅助 MVP。React 前端 + Express API，通过兼容 OpenAI 协议的智谱 GLM 生成候选名字；每条响应都会标注结果来自模型、混合补足还是内置候选，降级结果不会被伪装成真实输出。包含按客户端限流与代理头防伪造处理。"
+      },
+      "freeMonitor": {
+        "title": "FreeMonitor 设备监控",
+        "summary": "全栈设备监控系统，monorepo 结构：Next.js 前端、NestJS 后端与共享类型/组件包，由 Turborepo 管理。包含 WebSocket 实时指标、告警、JWT + Refresh Token 认证、PostgreSQL 持久化与 Docker 部署。"
+      },
+      "webVideoSkill": {
+        "title": "网页视频演示 Skill",
+        "summary": "方法驱动的 agent skill，把脚本或文章转成可逐次点击推进的 16:9 网页演示，产物按录屏来设计。每一拍独占整个舞台，用动效承载叙事，进度 UI 默认隐藏、悬停才出现。"
+      },
+      "enterpriseDataHub": {
+        "title": "企业数据中台",
+        "summary": "基于 Vue 3 + TypeScript 的数据管理平台，包含用户、产品与订单模块。按功能域组织目录，每个 feature 拥有自己的类型化 API 层与 Pinia store，公共 UI 与业务组件分离。"
+      }
+    }
+  },
+  "contact": {
+    "title": "联系方式",
+    "statement": "我目前正在寻找全职软件工程或机器学习方向的机会。如果你有合适的岗位、有想问的问题，或者只是想打个招呼，欢迎发邮件至",
+    "email": "vhjihuang{'@'}gmail.com",
+    "openSource": "查看源码",
+    "builtWith": "基于 Vue 3、TypeScript 与 Vite 构建"
   }
 }

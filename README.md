@@ -1,66 +1,75 @@
 # 个人简历网站
 
-## 🚀 项目介绍
-这是一个基于 **Vue 3 + TypeScript + Vite** 开发的个人简历网站，使用 **TailwindCSS** 进行样式设计，并支持**深色模式**切换。
+## 项目介绍
 
-## 🎨 主要功能
-- 个人介绍
-- 技能展示
-- 项目展示
-- 联系方式
-- **支持深色模式切换**
+基于 **Vue 3 + TypeScript + Vite** 的个人简历网站，使用 **TailwindCSS** 构建样式，支持中英文切换与深色模式。
 
-## 🛠️ 技术栈
-- **前端框架**：Vue 3
-- **编程语言**：TypeScript
-- **状态管理**：Pinia
+## 主要功能
+
+- 首屏自我介绍与社交链接
+- 关于我、技能、项目、联系方式
+- 项目区块直接读取 GitHub 公开 API 展示星标、语言构成与更新时间（本地缓存 6 小时，接口不可用时仍展示项目内容）
+- 中英文切换与深色模式，选择会持久化到本地
+- 响应式布局，遵循 `prefers-reduced-motion`
+
+## 技术栈
+
+- **前端框架**：Vue 3（`<script setup>` + TypeScript）
 - **构建工具**：Vite
-- **样式库**：TailwindCSS + Heroicons
+- **样式**：TailwindCSS
+- **国际化**：vue-i18n
 
-## 📦 安装依赖
-使用以下命令安装项目依赖：
+## 安装与开发
+
 ```sh
 pnpm install
-```
-
-## 🔧 本地开发
-运行以下命令启动本地开发服务器：
-```sh
 pnpm run dev
 ```
-开发服务器启动后，访问 `http://localhost:5173` 查看项目。
 
-## 📄 构建项目
-运行以下命令构建项目：
-```sh
-pnpm run build
-```
-构建完成后，生成的静态文件位于 `dist` 目录中。
+开发服务器默认运行在 `http://localhost:5173`。
 
-## 🚀 部署
-项目已配置 GitHub Actions 自动部署到 GitHub Pages。你也可以使用以下命令手动部署：
+## 质量检查
+
 ```sh
-pnpm run deploy
+pnpm run lint       # ESLint（flat config）
+pnpm run typecheck  # vue-tsc 类型检查
 ```
 
-## 📂 项目结构
+## 构建
+
+```sh
+pnpm run build      # 类型检查 + 生产构建，产物在 dist/
+pnpm run build:gh   # GitHub Pages 子路径构建
+```
+
+## 部署
+
+推送到 `main` 分支后由 GitHub Actions 自动构建并发布到 GitHub Pages。Vercel 直接读取 `vercel.json` 中的构建命令。
+
+## 项目结构
+
 ```
 resume-website/
 ├── src/
-│   ├── api/                # API 请求相关代码
-│   ├── assets/             # 静态资源（图片、样式等）
+│   ├── api/                # GitHub API 请求
+│   ├── assets/             # 图标等静态资源
 │   ├── components/         # Vue 组件
-│   ├── locales/            # 国际化文件
+│   ├── composables/        # 主题、语言、仓库数据等组合式函数
+│   ├── data/               # 首页展示的项目清单
+│   ├── locales/            # 中英文文案
+│   ├── plugins/            # i18n 初始化
 │   ├── types/              # TypeScript 类型定义
-│   ├── App.vue             # 主应用组件
-│   ├── main.ts             # 应用入口文件
-├── public/                 # 公共静态资源
+│   ├── App.vue
+│   ├── main.ts
+│   └── style.css
+├── public/                 # favicon、简历 PDF 等
 ├── .github/                # GitHub Actions 配置
-├── package.json            # 项目依赖和脚本
-├── tailwind.config.js      # TailwindCSS 配置
-├── tsconfig.json           # TypeScript 配置
-└── vite.config.ts          # Vite 配置
+├── eslint.config.js
+├── tailwind.config.js
+├── tsconfig.json
+└── vite.config.ts
 ```
 
-## 📜 许可证
+## 许可证
+
 本项目基于 [MIT License](LICENSE) 开源。

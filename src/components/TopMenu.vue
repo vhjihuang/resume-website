@@ -1,114 +1,124 @@
 <script setup lang="ts">
-import { ref, onMounted, onBeforeUnmount } from "vue";
-import throttle from "lodash.throttle";
-import { useMyI18n } from '@/composables/useMyI18n';
-const { i18n, setLocale } = useMyI18n();
+import { onBeforeUnmount, onMounted, ref } from 'vue'
+import AppIcon from '@/components/AppIcon.vue'
+import { useMyI18n } from '@/composables/useMyI18n'
+import { useTheme } from '@/composables/useTheme'
 
-const menuItems = [
-  { name: 'projects', path: '/#projects' },
-  { name: 'about', path: '/#about-me' },
-  { name: 'contact', path: '/#contact' },
-  { name: 'skills', path: '/#skills' },
-];
+const { t, locale, toggleLocale } = useMyI18n()
+const { isDark, toggleTheme } = useTheme()
 
+const sections = [
+  { name: 'about', id: 'about-me' },
+  { name: 'skills', id: 'skills' },
+  { name: 'projects', id: 'projects' },
+  { name: 'contact', id: 'contact' }
+] as const
 
-const isMenuOpen = ref<boolean>(false);
-const isScrolled = ref<boolean>(false);
+const isMenuOpen = ref(false)
+const isScrolled = ref(false)
+let ticking = false
 
-const toggleMenu = () => {
-  isMenuOpen.value = !isMenuOpen.value;
-};
-const setI8n = () => {
-  const lang = i18n.locale.value === 'en' ? 'zh' : 'en';
-  setLocale(lang);
-};
+function onScroll() {
+  if (ticking) return
+  ticking = true
+  requestAnimationFrame(() => {
+    isScrolled.value = window.scrollY > 24
+    ticking = false
+  })
+}
 
-// 节流滚动事件
-const handleScroll = throttle(() => {
-  isScrolled.value = window.scrollY > 20;
-}, 100);
-
-// 点击外部关闭菜单
-const closeMenuOnClickOutside = (event: MouseEvent) => {
-  const navElement = document.querySelector("nav");
-  if (navElement && !navElement.contains(event.target as Node)) {
-    isMenuOpen.value = false;
-  }
-};
+function onKeydown(event: KeyboardEvent) {
+  if (event.key === 'Escape') isMenuOpen.value = false
+}
 
 onMounted(() => {
-  window.addEventListener("scroll", handleScroll);
-  window.addEventListener("click", closeMenuOnClickOutside);
-});
+  onScroll()
+  window.addEventListener('scroll', onScroll, { passive: true })
+  window.addEventListener('keydown', onKeydown)
+})
 
 onBeforeUnmount(() => {
-  window.removeEventListener("scroll", handleScroll);
-  window.removeEventListener("click", closeMenuOnClickOutside);
-});
+  window.removeEventListener('scroll', onScroll)
+  window.removeEventListener('keydown', onKeydown)
+})
 </script>
 
 <template>
-  <nav
-    :class="{
-      'md:bg-transparent': !isScrolled && !isMenuOpen,
-      'bg-gray-200 bg-opacity-80': isScrolled || isMenuOpen
-    }"
-    class="text-black p-4 fixed top-0 left-0 w-full z-50 transition-all"
+  <header
+    class="fixed inset-x-0 top-0 z-50 text-ink transition-colors duration-300"
+    :class="isScrolled || isMenuOpen ? 'border-b border-ink/10 bg-surface/85 backdrop-blur-md dark:bg-surface-soft/85' : 'border-b border-transparent bg-transparent'"
   >
-    <!-- 顶部菜单栏 -->
-    <div class="container mx-auto flex items-center">
-      <!-- 左侧 Logo -->
-      <div class="text-xl font-bold mr-4">
-        <router-link to="/" class="hover:text-gray-300">{{ '<Huanghaojie />' }}</router-link>
-      </div>
+    <nav class="mx-auto flex h-16 max-w-container items-center gap-8 px-6 sm:px-8" aria-label="Main">
+      <a href="#top" class="font-mono text-sm tracking-tight transition-opacity hover:opacity-70">
+        &lt;Haojie /&gt;
+      </a>
 
-      <!-- 中间菜单 (PC 端显示) -->
-      <ul class="hidden md:flex space-x-6">
-        <li v-for="(item, i) in menuItems" :key="i"><router-link :to="item.path" class="hover:text-gray-500">{{ i18n.t(`menu.${item.name}`) }}</router-link></li>
+      <ul class="ml-auto hidden items-center gap-8 text-sm md:flex">
+        <li v-for="section in sections" :key="section.id">
+          <a :href="`#${section.id}`" class="transition-opacity hover:opacity-60">
+            {{ t(`menu.${section.name}`) }}
+          </a>
+        </li>
       </ul>
 
-      <!-- 中英文切换按钮 -->
-      <div class="ml-auto hidden md:block">
-        <div @click="setI8n()" class="focus:outline-none hover:text-gray-500 hover:border-none">
-          <i class="fa-solid fa-language text-2xl"></i>
-        </div>
+      <div class="ml-auto flex items-center gap-1 md:ml-0">
+        <button
+          type="button"
+          class="flex h-control w-control items-center justify-center rounded-md transition-colors hover:bg-ink/5 dark:hover:bg-surface/10"
+          :aria-label="t('actions.toggleTheme')"
+          :title="t('actions.toggleTheme')"
+          @click="toggleTheme"
+        >
+          <AppIcon :name="isDark ? 'sun' : 'moon'" size="16" />
+        </button>
+        <button
+          type="button"
+          class="flex h-control min-w-control items-center justify-center rounded-md px-2 font-mono text-xs uppercase tracking-wide transition-colors hover:bg-ink/5 dark:hover:bg-surface/10"
+          :aria-label="t('actions.toggleLanguage')"
+          :title="t('actions.toggleLanguage')"
+          @click="toggleLocale"
+        >
+          {{ locale === 'zh' ? 'EN' : '中' }}
+        </button>
+        <button
+          type="button"
+          class="flex h-control w-control items-center justify-center rounded-md transition-colors hover:bg-ink/5 md:hidden dark:hover:bg-surface/10"
+          :aria-label="isMenuOpen ? t('actions.closeMenu') : t('actions.openMenu')"
+          :aria-expanded="isMenuOpen"
+          @click="isMenuOpen = !isMenuOpen"
+        >
+          <AppIcon :name="isMenuOpen ? 'close' : 'menu'" size="18" />
+        </button>
       </div>
-      <!-- 右侧下拉菜单按钮 (移动端显示) -->
-      <button
-        @click="toggleMenu"
-        class="md:hidden focus:outline-none ml-auto"
-        aria-label="Toggle Menu"
-        :aria-expanded="isMenuOpen"
-      >
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
-        </svg>
-      </button>
-    </div>
+    </nav>
 
-    <!-- 移动端下拉菜单 -->
-    <transition name="slide">
-      <div v-show="isMenuOpen" class="md:hidden w-full overflow-hidden">
-        <div class="container text-black mx-auto py-4">
-          <ul class="flex flex-col items-start space-y-4">
-            <li v-for="(item, i) in menuItems" :key="i"><router-link :to="item.path" class="hover:text-gray-300">{{ item.name }}</router-link></li>
-          </ul>
-        </div>
+    <transition name="menu">
+      <div v-show="isMenuOpen" class="md:hidden">
+        <ul class="mx-auto max-w-container space-y-1 px-6 pb-6 pt-2 sm:px-8">
+          <li v-for="section in sections" :key="section.id">
+            <a
+              :href="`#${section.id}`"
+              class="block rounded-md px-2 py-3 text-base transition-colors hover:bg-ink/5 dark:hover:bg-surface/10"
+              @click="isMenuOpen = false"
+            >
+              {{ t(`menu.${section.name}`) }}
+            </a>
+          </li>
+        </ul>
       </div>
     </transition>
-  </nav>
+  </header>
 </template>
 
 <style scoped>
-.slide-enter-active, .slide-leave-active {
-  transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
+.menu-enter-active,
+.menu-leave-active {
+  transition: opacity 0.2s ease, transform 0.2s ease;
 }
-.slide-enter-from, .slide-leave-to {
-  transform: translateY(-100%);
+
+.menu-enter-from,
+.menu-leave-to {
   opacity: 0;
-}
-.slide-enter-to, .slide-leave-from {
-  transform: translateY(0);
-  opacity: 1;
+  transform: translateY(-8px);
 }
 </style>

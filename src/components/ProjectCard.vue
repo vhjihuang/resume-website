@@ -1,60 +1,89 @@
-<template>
-  <div class="card flex flex-col p-4 mb-12 bg-white transition duration-300 ease-in-out hover:shadow-lg hover:scale-105 rounded-md">
-    <div class="card-body flex-1 text-left p-4">
-      <h5 class="mb-2 font-medium">{{ project.title }}</h5>
-      <p class="mb-4">{{ project.description }}</p>
-      <div class="flex gap-2 flex-col lg:flex-row">
-        <a :href="project.cloneUrl"
-          class="w-full lg:w-auto text-center lg:text-left border border-gray-500 text-gray-500 hover:bg-gray-500 hover:text-white px-[0.75rem] py-[0.375rem] rounded mx-2">
-          <i class="fa-brands fa-github"></i> Clone Project
-        </a>
-        <a :href="project.repoUrl"
-          class="w-full lg:w-auto text-center lg:text-left border border-gray-500 text-gray-500 hover:bg-gray-500 hover:text-white px-[0.75rem] py-[0.375rem] rounded mx-2">
-          <i class="fa-brands fa-github"></i> Repo
-        </a>
-      </div>
-      <hr class="my-4">
-      <div class="pb-4">Languages:
-        <a v-for="(lang) in project.languages" :key="lang.name" href="javascript:void(0)"
-          class="rounded-lg mr-2">
-          <span class="bg-[#F7F8F9] text-[0.75em] px-[0.5rem] py-1">
-            {{ `${lang.name}: ${lang.percentage}%` }}
-          </span>
-        </a>
-      </div>
-    </div>
-    <div class="mt-auto text-left px-4">
-      <div>
-        <a href="javascript:void(0)">
-          <i class="fa-brands fa-github"></i> Stars <span class="ml-2 px-2 py-1">{{ project.stars }}</span>
-        </a>
-        <small>Update on {{ project.updated_at }}</small>
-      </div>
-    </div>
-  </div>
-</template>
-
 <script setup lang="ts">
-import type { Project } from '@/types/index'; // 确保路径正确
+import { computed } from 'vue'
+import AppIcon from '@/components/AppIcon.vue'
+import { getRepoUrl, type FeaturedProject } from '@/data/projects'
+import type { RepoStats } from '@/types'
+import { useMyI18n } from '@/composables/useMyI18n'
 
-defineProps<{
-  project: Project
-}>();
+const props = defineProps<{
+  project: FeaturedProject
+  stats?: RepoStats
+}>()
+
+const { t, locale } = useMyI18n()
+
+const title = computed(() => t(`projects.items.${props.project.key}.title`))
+const summary = computed(() => t(`projects.items.${props.project.key}.summary`))
+const repoUrl = computed(() => getRepoUrl(props.project.repo))
+
+const languages = computed(() => props.stats?.languages ?? [])
+const stars = computed(() => props.stats?.stars ?? 0)
+const updatedAt = computed(() => {
+  if (!props.stats) return ''
+  return new Intl.DateTimeFormat(locale.value === 'zh' ? 'zh-CN' : 'en-US', {
+    year: 'numeric',
+    month: 'short'
+  }).format(new Date(props.stats.updatedAt))
+})
 </script>
 
-<style scoped>
-.card {
-  display: flex;
-  flex-direction: column;
-}
-.card-body {
-  min-height: 200px;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-}
-.mb-4 {
-  word-wrap: break-word;
-  overflow-wrap: break-word;
-}
-</style>
+<template>
+  <article
+    class="flex h-full flex-col rounded-lg border border-ink/10 bg-surface p-6 transition-colors hover:border-ink/25 dark:bg-ink/[0.03]"
+  >
+    <div class="flex items-start justify-between gap-4">
+      <h3 class="text-lg font-medium tracking-tight text-ink">
+        {{ title }}
+      </h3>
+      <a
+        :href="repoUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+        :aria-label="`${title} — ${t('actions.viewRepo')}`"
+        class="shrink-0 text-ink-faint transition-colors hover:text-ink dark:text-ink-subtle"
+      >
+        <AppIcon name="github" size="17" />
+      </a>
+    </div>
+
+    <p class="mt-3 text-sm leading-relaxed text-ink-muted dark:text-ink-faint">
+      {{ summary }}
+    </p>
+
+    <ul class="mt-4 flex flex-wrap gap-x-3 gap-y-1 font-mono text-label uppercase tracking-wide text-ink-subtle dark:text-ink-faint">
+      <li v-for="tag in project.tags" :key="tag">{{ tag }}</li>
+    </ul>
+
+    <div class="mt-auto">
+      <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-ink-subtle dark:text-ink-faint">
+        <span v-if="languages.length">
+          {{ languages.map(language => `${language.name} ${language.percentage}%`).join(' · ') }}
+        </span>
+        <span v-if="stars > 0">{{ stars }} {{ t('projects.stars') }}</span>
+        <span v-if="updatedAt">{{ t('projects.updated') }} {{ updatedAt }}</span>
+      </div>
+
+      <div class="mt-4 flex items-center gap-4 border-t border-ink/5 pt-4 text-sm dark:border-ink/10">
+        <a
+          :href="repoUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 text-ink-muted transition-colors hover:text-ink dark:text-ink-faint"
+        >
+          {{ t('actions.viewRepo') }}
+          <AppIcon name="external" size="11" />
+        </a>
+        <a
+          v-if="stats?.homepage"
+          :href="stats.homepage"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 text-ink-muted transition-colors hover:text-ink dark:text-ink-faint"
+        >
+          {{ t('actions.viewSite') }}
+          <AppIcon name="external" size="11" />
+        </a>
+      </div>
+    </div>
+  </article>
+</template>

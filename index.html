@@ -2,9 +2,68 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vite + Vue + TS</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="canonical" href="https://vhjihuang.github.io/resume-website/" />
+
+    <title>Haojie Huang — Frontend Engineer</title>
+    <meta
+      name="description"
+      content="Haojie Huang, frontend engineer working with Vue 3 and TypeScript. Selected projects, skills and contact."
+    />
+    <meta name="author" content="Haojie Huang" />
+    <meta name="theme-color" content="#faf9f5" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Haojie Huang" />
+    <meta property="og:url" content="https://vhjihuang.github.io/resume-website/" />
+    <meta property="og:title" content="Haojie Huang — Frontend Engineer" />
+    <meta
+      property="og:description"
+      content="Frontend engineer working with Vue 3 and TypeScript. Selected projects, skills and contact."
+    />
+    <meta property="og:image" content="https://vhjihuang.github.io/resume-website/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Haojie Huang — Frontend Engineer" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="zh_CN" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Haojie Huang — Frontend Engineer" />
+    <meta
+      name="twitter:description"
+      content="Frontend engineer working with Vue 3 and TypeScript. Selected projects, skills and contact."
+    />
+    <meta name="twitter:image" content="https://vhjihuang.github.io/resume-website/og-image.png" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Haojie Huang",
+        "alternateName": "黄豪杰",
+        "url": "https://vhjihuang.github.io/resume-website/",
+        "image": "https://vhjihuang.github.io/resume-website/og-image.png",
+        "jobTitle": "Frontend Engineer",
+        "knowsAbout": ["Vue.js", "TypeScript", "JavaScript", "Tailwind CSS", "Node.js"],
+        "sameAs": ["https://github.com/vhjihuang", "https://www.linkedin.com/in/vhjihuang"]
+      }
+    </script>
+
+    <script>
+      // 在首帧前应用主题，避免亮暗模式切换闪烁
+      ;(function () {
+        try {
+          var stored = localStorage.getItem('theme')
+          var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches
+          if (dark) document.documentElement.classList.add('dark')
+        } catch (error) {
+          /* localStorage 不可用时使用亮色主题 */
+        }
+      })()
+    </script>
   </head>
   <body>
     <div id="app"></div>

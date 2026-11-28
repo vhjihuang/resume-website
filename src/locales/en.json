@@ -1,26 +1,122 @@
 {
   "menu": {
-    "projects": "Projects",
-    "resume": "Resume",
     "about": "About",
     "skills": "Skills",
+    "projects": "Projects",
     "contact": "Contact"
   },
+  "actions": {
+    "toggleTheme": "Switch theme",
+    "toggleLanguage": "切换为中文",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "viewRepo": "Repository",
+    "viewSite": "Live site"
+  },
   "name": "Haojie Huang",
+  "role": "Frontend Engineer",
+  "hero": {
+    "stackLabel": "Stack",
+    "stackValue": "Vue 3 · TypeScript · Node.js",
+    "focusLabel": "Currently",
+    "focusValue": "The judgment layer and verification boundaries of AI tools",
+    "statusLabel": "Availability",
+    "statusValue": "Open to software / AI engineering roles",
+    "indexLabel": "Project index"
+  },
+  "personal": {
+    "tagline": "AI makes the judgment, code holds the boundary — only tools whose output can be verified."
+  },
+  "getToKnowMe": "Get to know me",
   "resume": "Resume",
-  "getToKnowMe": "Get to Know Me",
   "about": {
     "title": "About me",
-    "me": "Hi, I'm Haojie Huang, a passionate front-end developer transitioning into full-stack development. With a strong foundation in Vue 3, TypeScript, and modern web technologies, I enjoy building clean, scalable, and user-friendly applications. Currently, I'm expanding my expertise in backend technologies to become a well-rounded developer. I have a keen interest in open-source projects and love experimenting with new tools and frameworks. In my free time, I work on personal projects, continuously refining my skills and exploring innovative solutions."
+    "me": "Hi, I'm Haojie Huang, a front-end developer moving toward full-stack work. I build with Vue 3, TypeScript and modern web tooling, and I care about interfaces that stay simple as they grow. Lately I've been spending my time on backend fundamentals and on small, complete products — the kind where the data flow has to be right before the UI can be. I like open source, and I learn best by shipping something and then reading the code again."
   },
-  "recentProjects": "Recent Projects",
-  "skills": "Skills",
-  "personal": {
-    "tagline": "Passionate about changing the world with technology."
+  "skills": {
+    "title": "Skills",
+    "groups": {
+      "frontend": "Frontend engineering",
+      "ai": "AI applications",
+      "backend": "Backend & delivery"
+    },
+    "items": {
+      "vueTs": {
+        "name": "Vue 3 / TypeScript",
+        "detail": "Complex tables, drag-and-drop mapping, typed API layers"
+      },
+      "dataUi": {
+        "name": "Data-dense UI",
+        "detail": "Real-time metrics, alerting and multi-module dashboards"
+      },
+      "tooling": {
+        "name": "Tooling",
+        "detail": "Vite, monorepo, ESLint and CI"
+      },
+      "llm": {
+        "name": "LLM integration",
+        "detail": "OpenAI-compatible protocol; responses tagged model, mixed or built-in"
+      },
+      "agentSkill": {
+        "name": "Agent skills",
+        "detail": "Methods and rules kept in versioned skill files, not inlined into prompts"
+      },
+      "guardrails": {
+        "name": "Guardrails",
+        "detail": "Per-client rate limiting, proxy-header hardening; degraded output is never passed off as real"
+      },
+      "nodeApi": {
+        "name": "Node.js APIs",
+        "detail": "Express, NestJS, JWT with refresh tokens"
+      },
+      "dataRealtime": {
+        "name": "Data & realtime",
+        "detail": "PostgreSQL, WebSocket, Docker deployment"
+      },
+      "dataBoundary": {
+        "name": "Data boundaries",
+        "detail": "Offline-first; sensitive data never leaves the machine"
+      }
+    }
   },
-  "getInTouch" : "Get In Touch",
-  "jobSeekingStatement": "I'm currently looking for full-time Software Engineering or Machine Learning opportunities! If you know of any positions available, if you have any questions, or if you just want to say hi, please feel free to email me at,",
-  "openSource": {
-    "description": "Project code is open source. Feel free to fork and make your own version."
+  "projects": {
+    "title": "Selected Projects",
+    "intro": "A few projects I keep coming back to. Stats are refreshed at build time.",
+    "stars": "stars",
+    "updated": "Updated",
+    "languages": "Languages",
+    "items": {
+      "smartSheetMate": {
+        "title": "Smart Sheet Mate",
+        "summary": "A local-first desktop tool that maps messy Excel exports onto standardized templates. Visual drag-and-drop mapping, a built-in transform pipeline (trim, prefix/suffix, grade scoring, ID masking) and styled template writing — all offline, so student data never leaves the machine."
+      },
+      "englishLearning": {
+        "title": "English Learning App",
+        "summary": "An offline-first English training app for Chinese learners, scoped to the 850 core words of Basic English. Scene dialogue, examples, read-aloud, practice and spaced review form the loop; the content pipeline (normalized import, Zod validation, coverage reports) was built before any UI."
+      },
+      "mingziLi": {
+        "title": "名字里 · Naming Assistant",
+        "summary": "A Chinese naming decision assistant: React front end, Express API and GLM through an OpenAI-compatible protocol. Every response is tagged as model-generated, mixed or built-in, so a degraded answer is never presented as a real one. Includes per-client rate limiting and proxy-header hardening."
+      },
+      "freeMonitor": {
+        "title": "FreeMonitor",
+        "summary": "A full-stack device monitoring monorepo — Next.js dashboard, NestJS API and shared type/UI packages managed with Turborepo. Real-time metrics over WebSocket, alerting, JWT with refresh tokens, PostgreSQL persistence and Docker deployment."
+      },
+      "webVideoSkill": {
+        "title": "Web Video Presentation Skill",
+        "summary": "A method-driven agent skill that turns a script or article into a click-driven 16:9 web presentation built for screen recording. Each beat owns the whole stage, motion carries the narrative, and the progress UI stays hidden until hovered."
+      },
+      "enterpriseDataHub": {
+        "title": "Enterprise Data Hub",
+        "summary": "A Vue 3 + TypeScript data management platform with user, product and order modules. Feature-based structure, a typed API layer and Pinia stores per feature, with shared UI and domain components kept separate."
+      }
+    }
+  },
+  "contact": {
+    "title": "Get in touch",
+    "statement": "I'm currently looking for full-time software engineering or machine learning opportunities. If you know of a position, have a question, or just want to say hi, email me at",
+    "email": "vhjihuang{'@'}gmail.com",
+    "openSource": "Source code",
+    "builtWith": "Built with Vue 3, TypeScript and Vite"
   }
 }

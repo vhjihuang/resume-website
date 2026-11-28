@@ -5,37 +5,43 @@ on:
     branches:
       - main
 
+# 最小权限：默认只读，仅部署作业需要写 contents 才能推送 gh-pages
+permissions:
+  contents: read
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
 
     steps:
       - name: 🔍 Checkout repository
         uses: actions/checkout@v4
 
       - name: 📦 Setup pnpm
-        uses: pnpm/action-setup@v2
+        uses: pnpm/action-setup@v4
         with:
-          version: 8
+          version: 9
 
       - name: 🛠️ Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '18'
+          node-version: '20'
           cache: 'pnpm'
 
       - name: 📦 Install dependencies
-        run: pnpm install
+        run: pnpm install --frozen-lockfile
+
+      - name: 🔍 Lint and typecheck
+        run: pnpm lint && pnpm typecheck
 
       - name: 🔧 Build project
-        run: DEPLOY_TARGET=GH_PAGES pnpm run build
-
-      - name: 🧱 Copy index.html to 404.html
-        run: cp dist/index.html dist/404.html
+        run: pnpm run build:gh
 
       - name: 🚀 Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
         with:
-          github_token: ${{ secrets.GH_PAT }}  # 或用 secrets.GH_PAT
+          github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./dist
           force_orphan: true  # 可选：强制覆盖 gh-pages 分支

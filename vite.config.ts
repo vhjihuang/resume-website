@@ -1,30 +1,19 @@
-// vite.config.ts
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import path from 'path'
-import AutoImport from 'unplugin-auto-import/vite'
-import Components from 'unplugin-vue-components/vite'
-import { ElementPlusResolver } from 'unplugin-vue-components/resolvers'
 
-const isGitHubPages = process.env.DEPLOY_TARGET === 'GH_PAGES' // 👈 自定义环境变量判断
+// GitHub Pages 部署在子路径下，其余环境（Vercel / 本地）使用根路径
+const isGitHubPages = process.env.DEPLOY_TARGET === 'GH_PAGES'
 
 export default defineConfig({
-  base: isGitHubPages ? '/resume-website/' : '/', // 👈 动态切换 base
+  base: isGitHubPages ? '/resume-website/' : '/',
   build: {
     outDir: 'dist'
   },
-  plugins: [
-    vue(),
-    AutoImport({
-      resolvers: [ElementPlusResolver()],
-    }),
-    Components({
-      resolvers: [ElementPlusResolver()],
-    }),
-  ],
+  plugins: [vue()],
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, 'src'),
-    },
-  },
+      '@': path.resolve(__dirname, 'src')
+    }
+  }
 })

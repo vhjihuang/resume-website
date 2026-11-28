@@ -1,109 +1,70 @@
 <script setup lang="ts">
-import { useThemeStore } from '@/stores/theme'
-import { onMounted, watchEffect } from 'vue'
-import { useMyI18n } from "@/composables/useMyI18n";
+import AboutMe from '@/components/AboutMe.vue'
+import AppIcon from '@/components/AppIcon.vue'
+import Contact from '@/components/Contact.vue'
+import Projects from '@/components/Projects.vue'
+import Skills from '@/components/Skills.vue'
+import TopMenu from '@/components/TopMenu.vue'
+import { useMyI18n } from '@/composables/useMyI18n'
 
-import 'element-plus/dist/index.css'
-import 'element-plus/theme-chalk/display.css'
-import '@fortawesome/fontawesome-free/css/all.css'
-
-const themeStore = useThemeStore()
-const { i18n } = useMyI18n();
-
-watchEffect(() => {
-  // 监听主题变化
-  const appElement = document.getElementById('app')
-
-  if (appElement) {
-    themeStore.currentTheme === 'dark' ? appElement.classList.add('dark') : appElement.classList.remove('dark')
-  }
-})
-onMounted(() => {
-  // 可以在这里添加任何必要的初始化逻辑
-  themeStore.startAutoSwitch()
-})
+const { t } = useMyI18n()
+const year = new Date().getFullYear()
 </script>
 
 <template>
-  <div :class="{ 'dark': themeStore.currentTheme === 'dark' }"
-    class="min-h-screen transition-colors duration-300 bg-gray-50 dark:bg-gray-900">
-
-    <!-- <el-container> -->
+  <div class="min-h-screen bg-surface text-ink dark:bg-surface-soft">
     <TopMenu />
-    <!-- <el-header>Header</el-header>
-      <el-main>Main</el-main> -->
-    <!-- </el-container> -->
-    <!-- 主题切换按钮 -->
-    <!-- <div class="fixed top-4 right-4 z-50">
-      <ThemeToggle />
-    </div> -->
 
-    <!-- 内容区域 -->
-    <div class="mx-auto">
-      <Contact id="contact" />
-      <AboutMe id="about-me" />
-      <Skills id="skills" />
-      <Projects id="projects" />
-      <footer class="bg-[#F7F8F9] w-full flex items-center justify-center py-12 m-0">
-        <div class="container px-4 text-black">
-          <h2 class="pb-4 text-6xl mb-[0.5rem]">{{ i18n.t('getInTouch') }}</h2>
-          <p class="pb-4 mb-4">{{ i18n.t('jobSeekingStatement') }}<a href="mailto:vhjihuang@gmail.com" class="text-blue-500">vhjihuang@gmail.com.</a></p>
-          <i class="fa-solid fa-code"></i>
-          with
-          <i class="fa-solid fa-heart"></i>
-          by
-          <a href="https:github.com/vhjihuang" class="text-blue-500"><span
-              class="bg-black text-white  text-[0.75em] rounded-md px-[0.25rem] py-[0.25rem]">{{ i18n.t('name') }}</span></a>
-          using
-          <i class="fa-brands fa-vuejs text-[#42b983]"></i>
-          <p><small class="text-[#6c757d]">
-              {{  i18n.t('openSource.description') }}
-            </small></p>
+    <main>
+      <Contact />
+      <AboutMe />
+      <Skills />
+      <Projects />
+    </main>
+
+    <footer id="contact" class="scroll-mt-16 border-t border-ink/10 bg-surface dark:bg-surface-soft">
+      <div class="mx-auto max-w-container px-6 py-24 sm:px-8">
+        <div class="flex items-center gap-4">
+          <span class="font-mono text-xs tracking-[0.2em] text-ink-faint dark:text-ink-subtle">04</span>
+          <span class="h-px w-12 bg-ink/20 dark:bg-surface/20" aria-hidden="true" />
         </div>
-      </footer>
-    </div>
+
+        <h2 class="mt-6 text-3xl font-medium tracking-tight sm:text-5xl">
+          {{ t('contact.title') }}
+        </h2>
+
+        <p class="mt-6 max-w-[62ch] text-lg font-light leading-relaxed text-ink-muted dark:text-ink-faint">
+          {{ t('contact.statement') }}
+          <a
+            :href="`mailto:${t('contact.email')}`"
+            class="text-ink underline decoration-ink-faint underline-offset-4 transition-colors hover:decoration-ink"
+          >
+            {{ t('contact.email') }}
+          </a>
+        </p>
+
+        <div class="mt-16 flex flex-col gap-4 border-t border-ink/5 pt-8 text-sm text-ink-subtle sm:flex-row sm:items-center sm:justify-between dark:border-ink/10 dark:text-ink-faint">
+          <p>© {{ year }} {{ t('name') }}</p>
+
+          <p class="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span>{{ t('contact.builtWith') }}</span>
+            <span class="inline-flex items-center gap-1">
+              <AppIcon name="vue" size="12" class="text-[#42b983]" />
+              <AppIcon name="heart" size="10" class="text-rose-400" />
+            </span>
+          </p>
+
+          <a
+            href="https://github.com/vhjihuang/resume-website"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 transition-colors hover:text-ink"
+          >
+            <AppIcon name="github" size="14" />
+            {{ t('contact.openSource') }}
+          </a>
+        </div>
+      </div>
+    </footer>
   </div>
 </template>
-
-<style scoped>
-/* 使用 Tailwind 的 dark 模式类 */
-
-
-/* 可选：增加全局过渡效果 */
-body {
-  transition: background-color 0.3s ease, color 0.3s ease;
-}
-
-/* 其他模块的背景色和阴影效果 */
-.bg-gray-50 {
-  background-color: #f9fafb;
-  /* 亮色模式背景 */
-}
-
-.dark:bg-gray-900 {
-  background-color: #1a202c;
-  /* 暗色模式背景 */
-}
-
-.dark:text-white {
-  color: white;
-}
-
-.animate-gradient {
-  animation: gradientAnimation 70s ease infinite;
-}
-
-@keyframes gradientAnimation {
-  0% {
-    background-position: 0% 7%;
-  }
-
-  50% {
-    background-position: 100% 94%;
-  }
-
-  100% {
-    background-position: 0% 7%;
-  }
-}
-</style>

@@ -1,19 +1,15 @@
-// src/types/Project.ts
-export interface Language {
-  name: string; // 语言名称
-  percentage: number; // 百分比
-  // 可选：如果你想稍后可视化百分比，可以添加颜色
-  // color?: string;
+export interface LanguageShare {
+  name: string
+  percentage: number
 }
 
-export interface Project {
-  id: number;
-  title: string;
-  description: string | null;
-  cloneUrl: string;
-  repoUrl: string;
-  updated_at: string;
-  stars: number;
-  forks: number;
-  languages: { name: string; percentage: number }[];
+/** 项目的 GitHub 实时数据，展示层按仓库名索引 */
+export interface RepoStats {
+  stars: number
+  forks: number
+  updatedAt: string
+  homepage: string | null
+  languages: LanguageShare[]
 }
+
+export type RepoStatsMap = Record<string, RepoStats>
