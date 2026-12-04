@@ -25,15 +25,15 @@ const year = new Date().getFullYear()
     <footer id="contact" class="scroll-mt-16 border-t border-ink/10 bg-surface dark:bg-surface-soft">
       <div class="mx-auto max-w-container px-6 py-24 sm:px-8">
         <div class="flex items-center gap-4">
-          <span class="font-mono text-xs tracking-[0.2em] text-ink-faint dark:text-ink-subtle">04</span>
+          <span class="font-mono text-label tracking-[0.2em] text-ink-subtle">04</span>
           <span class="h-px w-12 bg-ink/20 dark:bg-surface/20" aria-hidden="true" />
         </div>
 
-        <h2 class="mt-6 text-3xl font-medium tracking-tight sm:text-5xl">
+        <h2 class="mt-6 text-heading font-medium tracking-tight">
           {{ t('contact.title') }}
         </h2>
 
-        <p class="mt-6 max-w-[62ch] text-lg font-light leading-relaxed text-ink-muted dark:text-ink-faint">
+        <p class="mt-6 max-w-[62ch] text-subtitle font-light leading-relaxed text-ink-muted">
           {{ t('contact.statement') }}
           <a
             :href="`mailto:${t('contact.email')}`"
@@ -43,7 +43,7 @@ const year = new Date().getFullYear()
           </a>
         </p>
 
-        <div class="mt-16 flex flex-col gap-4 border-t border-ink/5 pt-8 text-sm text-ink-subtle sm:flex-row sm:items-center sm:justify-between dark:border-ink/10 dark:text-ink-faint">
+        <div class="mt-16 flex flex-col gap-4 border-t border-ink/5 pt-8 text-body text-ink-subtle sm:flex-row sm:items-center sm:justify-between dark:border-ink/10">
           <p>© {{ year }} {{ t('name') }}</p>
 
           <p class="flex flex-wrap items-center gap-x-2 gap-y-1">

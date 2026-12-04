@@ -14,15 +14,15 @@ const stats = repoStats.repos as RepoStatsMap
   <section id="projects" class="scroll-mt-16 bg-surface-soft py-24">
     <div class="mx-auto max-w-container px-6 sm:px-8">
       <div class="flex items-center gap-4">
-        <span class="font-mono text-xs tracking-[0.2em] text-ink-faint dark:text-ink-subtle">03</span>
+        <span class="font-mono text-label tracking-[0.2em] text-ink-subtle">03</span>
         <span class="h-px w-12 bg-ink/20 dark:bg-surface/20" aria-hidden="true" />
       </div>
 
       <div class="mt-6 flex flex-wrap items-end justify-between gap-6">
-        <h2 class="text-3xl font-medium tracking-tight text-ink sm:text-4xl">
+        <h2 class="text-heading font-medium tracking-tight text-ink">
           {{ t('projects.title') }}
         </h2>
-        <p class="max-w-md text-sm leading-relaxed text-ink-subtle dark:text-ink-faint">
+        <p class="max-w-md text-body leading-relaxed text-ink-subtle">
           {{ t('projects.intro') }}
         </p>
       </div>

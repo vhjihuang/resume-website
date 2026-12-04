@@ -49,11 +49,11 @@ onBeforeUnmount(() => {
     :class="isScrolled || isMenuOpen ? 'border-b border-ink/10 bg-surface/85 backdrop-blur-md dark:bg-surface-soft/85' : 'border-b border-transparent bg-transparent'"
   >
     <nav class="mx-auto flex h-16 max-w-container items-center gap-8 px-6 sm:px-8" aria-label="Main">
-      <a href="#top" class="font-mono text-sm tracking-tight transition-opacity hover:opacity-70">
+      <a href="#top" class="font-mono text-body tracking-tight transition-opacity hover:opacity-70">
         &lt;Haojie /&gt;
       </a>
 
-      <ul class="ml-auto hidden items-center gap-8 text-sm md:flex">
+      <ul class="ml-auto hidden items-center gap-8 text-body md:flex">
         <li v-for="section in sections" :key="section.id">
           <a :href="`#${section.id}`" class="transition-opacity hover:opacity-60">
             {{ t(`menu.${section.name}`) }}
@@ -73,7 +73,7 @@ onBeforeUnmount(() => {
         </button>
         <button
           type="button"
-          class="flex h-control min-w-control items-center justify-center rounded-md px-2 font-mono text-xs uppercase tracking-wide transition-colors hover:bg-ink/5 dark:hover:bg-surface/10"
+          class="flex h-control min-w-control items-center justify-center rounded-md px-2 font-mono text-label uppercase tracking-wide transition-colors hover:bg-ink/5 dark:hover:bg-surface/10"
           :aria-label="t('actions.toggleLanguage')"
           :title="t('actions.toggleLanguage')"
           @click="toggleLocale"
@@ -98,7 +98,7 @@ onBeforeUnmount(() => {
           <li v-for="section in sections" :key="section.id">
             <a
               :href="`#${section.id}`"
-              class="block rounded-md px-2 py-3 text-base transition-colors hover:bg-ink/5 dark:hover:bg-surface/10"
+              class="block rounded-md px-2 py-3 text-body-lg transition-colors hover:bg-ink/5 dark:hover:bg-surface/10"
               @click="isMenuOpen = false"
             >
               {{ t(`menu.${section.name}`) }}

@@ -169,7 +169,18 @@ const READABLE_TARGETS = [
   ['首屏主按钮', 'section#top a[href="#about-me"]'],
   ['首屏邮箱按钮', 'section#top a[href^="mailto:"]'],
   ['导航标识', 'a[href="#top"]'],
-  ['项目标题', '#projects article h3']
+  ['项目标题', '#projects article h3'],
+  // 以下是小字号标签与正文，曾因 text-ink/30~45 与 dark:text-ink-faint 低于 AA
+  ['首屏角色标签', 'section#top p:first-of-type'],
+  ['首屏事实值', 'section#top dd'],
+  ['首屏事实标签', 'section#top dt'],
+  ['索引面板标题', 'section#top aside > div > span:first-child'],
+  ['索引计数', 'section#top aside > div > span:last-child'],
+  ['索引序号', 'section#top aside ol li a > span:first-child'],
+  ['区块编号', 'section#about-me span.font-mono'],
+  ['技能描述', 'section#skills ul li p:last-child'],
+  ['卡片正文', '#projects article p'],
+  ['页脚元信息', 'footer p']
 ] as const
 
 test.describe('前景与背景的对比度', () => {

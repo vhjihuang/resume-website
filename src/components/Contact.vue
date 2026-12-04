@@ -43,7 +43,7 @@ const visibleSocialLinks = computed(() => socialLinks.filter(link => link.url))
     <div class="mx-auto w-full max-w-container px-4 py-16 sm:px-8">
       <div class="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-center lg:gap-24">
         <div>
-          <p class="font-mono text-label uppercase tracking-[0.22em] text-ink/45">
+          <p class="font-mono text-label uppercase tracking-[0.22em] text-ink-subtle">
             {{ t('role') }}
           </p>
 
@@ -55,11 +55,7 @@ const visibleSocialLinks = computed(() => socialLinks.filter(link => link.url))
             <TypeWriter text="personal.tagline" :speed="45" />
           </p>
 
-          <p class="mt-8 font-mono text-label uppercase tracking-[0.14em] text-ink/40">
-            {{ t('hero.stackValue') }}
-          </p>
-
-          <div class="mt-12 flex flex-wrap items-center gap-3">
+          <div class="mt-8 flex flex-wrap items-center gap-3">
             <a
               href="#about-me"
               class="rounded-full bg-inverse-surface px-6 py-3 text-body font-medium text-inverse transition-transform hover:-translate-y-1"
@@ -94,7 +90,7 @@ const visibleSocialLinks = computed(() => socialLinks.filter(link => link.url))
             class="mt-16 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-ink/10 pt-6 sm:grid-cols-3"
           >
             <div v-for="fact in facts" :key="fact.label">
-              <dt class="font-mono text-label uppercase tracking-[0.18em] text-ink/40">
+              <dt class="font-mono text-label uppercase tracking-[0.18em] text-ink-subtle">
                 {{ fact.label }}
               </dt>
               <dd class="mt-1 text-note leading-relaxed text-ink/70 dark:text-ink/65">
@@ -109,20 +105,20 @@ const visibleSocialLinks = computed(() => socialLinks.filter(link => link.url))
           :aria-label="t('hero.indexLabel')"
         >
           <div class="flex items-baseline justify-between">
-            <span class="font-mono text-label uppercase tracking-[0.18em] text-ink/40">
+            <span class="font-mono text-label uppercase tracking-[0.18em] text-ink-subtle">
               {{ t('hero.indexLabel') }}
             </span>
-            <span class="font-mono text-label text-ink/30">{{ indexCount }}</span>
+            <span class="font-mono text-label text-ink-subtle">{{ indexCount }}</span>
           </div>
 
           <ol class="mt-3">
             <li v-for="item in projectIndex" :key="item.key">
               <a
-                href="#projects"
+                :href="`#project-${item.key}`"
                 class="group flex items-center gap-4 border-t border-ink/10 py-3"
               >
                 <span
-                  class="font-mono text-label tabular-nums text-ink/35 transition-colors group-hover:text-ink"
+                  class="font-mono text-label tabular-nums text-ink-subtle transition-colors group-hover:text-ink"
                 >
                   {{ item.no }}
                 </span>

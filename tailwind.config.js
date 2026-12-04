@@ -38,9 +38,10 @@ export default {
         lg: 'var(--radius-lg)',
         full: '9999px',
       },
-      // 字号：6 档，12px 为下限；hero 为展示页首屏保留的唯一扩展档
+      // 字号：9 档，12px 为下限；hero 是首屏唯一的流体档
       fontSize: {
         hero: ['clamp(48px, 8vw, 96px)', { lineHeight: '1.05', letterSpacing: '-0.02em' }],
+        heading: ['36px', { lineHeight: '40px' }],
         display: ['28px', { lineHeight: '36px' }],
         title: ['20px', { lineHeight: '28px' }],
         subtitle: ['18px', { lineHeight: '26px' }],

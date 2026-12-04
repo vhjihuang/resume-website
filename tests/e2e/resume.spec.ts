@@ -43,6 +43,21 @@ test.describe('首屏与导航', () => {
     await expect(page.locator('#projects')).toBeInViewport()
     await expect(page).toHaveURL(/#projects$/)
   })
+
+  test('首屏项目索引的每个锚点都能定位到对应卡片', async ({ page }) => {
+    await page.goto('/')
+
+    const hrefs = await page
+      .locator('#top aside ol a')
+      .evaluateAll(nodes => nodes.map(node => node.getAttribute('href') ?? ''))
+
+    expect(hrefs.length).toBeGreaterThan(0)
+
+    for (const href of hrefs) {
+      expect(href, '索引锚点必须指向具体卡片而不是项目区顶部').toMatch(/^#project-/)
+      await expect(page.locator(href)).toHaveCount(1)
+    }
+  })
 })
 
 test.describe('主题与语言', () => {

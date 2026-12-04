@@ -29,10 +29,11 @@ const updatedAt = computed(() => {
 
 <template>
   <article
-    class="flex h-full flex-col rounded-lg border border-ink/10 bg-surface p-6 transition-colors hover:border-ink/25 dark:bg-ink/[0.03]"
+    :id="`project-${project.key}`"
+    class="flex h-full scroll-mt-16 flex-col rounded-lg border border-ink/10 bg-surface p-6 transition-colors hover:border-ink/25 dark:bg-ink/[0.03]"
   >
     <div class="flex items-start justify-between gap-4">
-      <h3 class="text-lg font-medium tracking-tight text-ink">
+      <h3 class="text-title font-medium tracking-tight text-ink">
         {{ title }}
       </h3>
       <a
@@ -46,16 +47,16 @@ const updatedAt = computed(() => {
       </a>
     </div>
 
-    <p class="mt-3 text-sm leading-relaxed text-ink-muted dark:text-ink-faint">
+    <p class="mt-3 text-body leading-relaxed text-ink-muted">
       {{ summary }}
     </p>
 
-    <ul class="mt-4 flex flex-wrap gap-x-3 gap-y-1 font-mono text-label uppercase tracking-wide text-ink-subtle dark:text-ink-faint">
+    <ul class="mt-4 flex flex-wrap gap-x-3 gap-y-1 font-mono text-label uppercase tracking-wide text-ink-subtle">
       <li v-for="tag in project.tags" :key="tag">{{ tag }}</li>
     </ul>
 
     <div class="mt-auto">
-      <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-ink-subtle dark:text-ink-faint">
+      <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 text-label text-ink-subtle">
         <span v-if="languages.length">
           {{ languages.map(language => `${language.name} ${language.percentage}%`).join(' · ') }}
         </span>
@@ -63,12 +64,12 @@ const updatedAt = computed(() => {
         <span v-if="updatedAt">{{ t('projects.updated') }} {{ updatedAt }}</span>
       </div>
 
-      <div class="mt-4 flex items-center gap-4 border-t border-ink/5 pt-4 text-sm dark:border-ink/10">
+      <div class="mt-4 flex items-center gap-4 border-t border-ink/5 pt-4 text-body dark:border-ink/10">
         <a
           :href="repoUrl"
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 text-ink-muted transition-colors hover:text-ink dark:text-ink-faint"
+          class="inline-flex items-center gap-2 text-ink-muted transition-colors hover:text-ink"
         >
           {{ t('actions.viewRepo') }}
           <AppIcon name="external" size="11" />
@@ -78,7 +79,7 @@ const updatedAt = computed(() => {
           :href="stats.homepage"
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 text-ink-muted transition-colors hover:text-ink dark:text-ink-faint"
+          class="inline-flex items-center gap-2 text-ink-muted transition-colors hover:text-ink"
         >
           {{ t('actions.viewSite') }}
           <AppIcon name="external" size="11" />
