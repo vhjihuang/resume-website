@@ -12,7 +12,7 @@ const skillGroups = [
 </script>
 
 <template>
-  <section id="skills" class="scroll-mt-16 bg-surface py-24 dark:bg-surface-soft">
+  <section id="skills" class="scroll-mt-16 bg-surface py-24">
     <div class="mx-auto max-w-container px-6 sm:px-8">
       <div class="flex items-center gap-4">
         <span class="font-mono text-label tracking-[0.2em] text-ink-subtle">02</span>

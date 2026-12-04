@@ -12,7 +12,7 @@ const year = new Date().getFullYear()
 </script>
 
 <template>
-  <div class="min-h-screen bg-surface text-ink dark:bg-surface-soft">
+  <div class="min-h-screen bg-surface text-ink">
     <TopMenu />
 
     <main>
@@ -22,7 +22,7 @@ const year = new Date().getFullYear()
       <Projects />
     </main>
 
-    <footer id="contact" class="scroll-mt-16 border-t border-ink/10 bg-surface dark:bg-surface-soft">
+    <footer id="contact" class="scroll-mt-16 border-t border-ink/10 bg-surface">
       <div class="mx-auto max-w-container px-6 py-24 sm:px-8">
         <div class="flex items-center gap-4">
           <span class="font-mono text-label tracking-[0.2em] text-ink-subtle">04</span>
@@ -49,8 +49,8 @@ const year = new Date().getFullYear()
           <p class="flex flex-wrap items-center gap-x-2 gap-y-1">
             <span>{{ t('contact.builtWith') }}</span>
             <span class="inline-flex items-center gap-1">
-              <AppIcon name="vue" size="12" class="text-[#42b983]" />
-              <AppIcon name="heart" size="10" class="text-rose-400" />
+              <AppIcon name="vue" size="12" class="text-ink-subtle" />
+              <AppIcon name="heart" size="10" class="text-ink-subtle" />
             </span>
           </p>
 

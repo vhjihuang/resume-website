@@ -71,11 +71,8 @@ export default {
           DEFAULT: 'rgb(var(--line) / <alpha-value>)',
           strong: 'rgb(var(--line-strong) / <alpha-value>)',
         },
-        accent: {
-          DEFAULT: 'rgb(var(--accent) / <alpha-value>)',
-          hover: 'rgb(var(--accent-hover) / <alpha-value>)',
-          subtle: 'rgb(var(--accent-subtle) / <alpha-value>)',
-        },
+        // 强调色目前只用于键盘焦点环，没有 hover / subtle 状态
+        accent: 'rgb(var(--accent) / <alpha-value>)',
       },
       // 版面宽度：整站容器 / 长文正文
       maxWidth: {

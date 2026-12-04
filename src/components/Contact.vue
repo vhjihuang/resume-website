@@ -40,7 +40,7 @@ const visibleSocialLinks = computed(() => socialLinks.filter(link => link.url))
     id="top"
     class="flex min-h-[100svh] items-center bg-surface-soft text-ink"
   >
-    <div class="mx-auto w-full max-w-container px-4 py-16 sm:px-8">
+    <div class="mx-auto w-full max-w-container px-6 py-16 sm:px-8">
       <div class="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-center lg:gap-24">
         <div>
           <p class="font-mono text-label uppercase tracking-[0.22em] text-ink-subtle">
@@ -79,7 +79,7 @@ const visibleSocialLinks = computed(() => socialLinks.filter(link => link.url))
                 rel="noopener noreferrer"
                 :aria-label="link.label"
                 :title="link.label"
-                class="flex h-control-lg w-control-lg items-center justify-center rounded-full border border-ink/15 text-ink/60 transition-all hover:-translate-y-1 hover:border-ink/40 hover:text-ink"
+                class="flex h-control-lg w-control-lg items-center justify-center rounded-full border border-ink/15 text-ink/60 transition-[transform,color,border-color] hover:-translate-y-1 hover:border-ink/40 hover:text-ink"
               >
                 <AppIcon :name="link.icon" size="17" />
               </a>
@@ -101,7 +101,7 @@ const visibleSocialLinks = computed(() => socialLinks.filter(link => link.url))
         </div>
 
         <aside
-          class="rounded-lg border border-ink/10 bg-surface/70 p-6 shadow-float-md dark:bg-ink/[0.04]"
+          class="rounded-lg border border-ink/10 bg-surface/70 p-6 dark:bg-ink/[0.04]"
           :aria-label="t('hero.indexLabel')"
         >
           <div class="flex items-baseline justify-between">
@@ -128,7 +128,7 @@ const visibleSocialLinks = computed(() => socialLinks.filter(link => link.url))
                   {{ t(item.titleKey) }}
                 </span>
                 <span
-                  class="ml-auto -translate-x-1 text-ink/35 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100"
+                  class="ml-auto -translate-x-1 text-ink/35 opacity-0 transition-[transform,opacity] group-hover:translate-x-0 group-hover:opacity-100"
                   aria-hidden="true"
                 >
                   →
