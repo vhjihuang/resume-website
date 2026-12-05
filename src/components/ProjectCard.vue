@@ -16,8 +16,16 @@ const title = computed(() => t(`projects.items.${props.project.key}.title`))
 const summary = computed(() => t(`projects.items.${props.project.key}.summary`))
 const repoUrl = computed(() => getRepoUrl(props.project.repo))
 
+const detailFields = computed(() => {
+  if (!props.project.featured) return []
+  return (['problem', 'constraints', 'judgment', 'outcome'] as const).map(key => ({
+    key,
+    label: t(`projects.detailLabels.${key}`),
+    value: t(`projects.items.${props.project.key}.details.${key}`)
+  }))
+})
+
 const languages = computed(() => props.stats?.languages ?? [])
-const stars = computed(() => props.stats?.stars ?? 0)
 const updatedAt = computed(() => {
   if (!props.stats) return ''
   return new Intl.DateTimeFormat(locale.value === 'zh' ? 'zh-CN' : 'en-US', {
@@ -31,6 +39,7 @@ const updatedAt = computed(() => {
   <article
     :id="`project-${project.key}`"
     class="flex h-full scroll-mt-16 flex-col rounded-lg border border-ink/10 bg-surface p-6 transition-colors hover:border-ink/25 dark:bg-ink/[0.03]"
+    :class="project.featured ? 'md:col-span-2' : ''"
   >
     <div class="flex items-start justify-between gap-4">
       <h3 class="text-title font-medium tracking-tight text-ink">
@@ -55,12 +64,25 @@ const updatedAt = computed(() => {
       <li v-for="tag in project.tags" :key="tag">{{ tag }}</li>
     </ul>
 
+    <dl
+      v-if="detailFields.length"
+      class="mt-6 grid gap-x-8 gap-y-6 border-t border-ink/10 pt-6 sm:grid-cols-2"
+    >
+      <div v-for="field in detailFields" :key="field.key">
+        <dt class="font-mono text-label uppercase tracking-[0.18em] text-ink-subtle">
+          {{ field.label }}
+        </dt>
+        <dd class="mt-2 text-body leading-relaxed text-ink-muted">
+          {{ field.value }}
+        </dd>
+      </div>
+    </dl>
+
     <div class="mt-auto">
       <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 text-label text-ink-subtle">
         <span v-if="languages.length">
           {{ languages.map(language => `${language.name} ${language.percentage}%`).join(' · ') }}
         </span>
-        <span v-if="stars > 0">{{ stars }} {{ t('projects.stars') }}</span>
         <span v-if="updatedAt">{{ t('projects.updated') }} {{ updatedAt }}</span>
       </div>
 

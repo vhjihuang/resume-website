@@ -75,20 +75,31 @@
       },
       "dataBoundary": {
         "name": "Data boundaries",
-        "detail": "Offline-first; sensitive data never leaves the machine"
+        "detail": "Offline-first; full sensitive values stay local, only masked samples are sent"
       }
     }
   },
   "projects": {
     "title": "Selected Projects",
     "intro": "A few projects I keep coming back to. Stats are refreshed at build time.",
-    "stars": "stars",
     "updated": "Updated",
     "languages": "Languages",
+    "detailLabels": {
+      "problem": "Problem",
+      "constraints": "Constraints",
+      "judgment": "My call",
+      "outcome": "Outcome"
+    },
     "items": {
       "smartSheetMate": {
         "title": "Smart Sheet Mate",
-        "summary": "A local-first desktop tool that maps messy Excel exports onto standardized templates. Visual drag-and-drop mapping, a built-in transform pipeline (trim, prefix/suffix, grade scoring, ID masking) and styled template writing — all offline, so student data never leaves the machine."
+        "summary": "A local-first desktop tool that maps messy Excel exports onto standardized templates. The judgment rules live in SKILL.md and are handed to the model, and the export is a minimal edit that preserves the template's format and styles; the model is optional and only table structure plus masked samples ever leave the machine.",
+        "details": {
+          "problem": "Teachers must clean messy source sheets and fill them into a fixed school template. Copy-pasting by hand is error-prone, and student data cannot be handed to just any online tool.",
+          "constraints": "The export must keep the template's original format and container; long numbers such as IDs and student numbers must not be swallowed by scientific notation; the model is an opt-in extra with a user-supplied key and defaults to a cloud endpoint, so only table structure and masked samples may leave the machine.",
+          "judgment": "No promise of \"any template, automatically\" — headers are suggested and confirmed by a person; the judgment rules live in SKILL.md as the system prompt instead of in code; the export never rewrites the whole package, and a formula-bearing .xls is blocked rather than guessed at.",
+          "outcome": ".xlsx only replaces the target sheet XML and verifies that formulas, merges, data validation and conditional formatting survived; .xls is rewritten at BIFF record level and inherits the original styles; existing cells are backed up before an overwrite and conflicts keep the original value; a template fingerprint must match before it is reused."
+        }
       },
       "englishLearning": {
         "title": "English Learning App",
@@ -96,7 +107,13 @@
       },
       "mingziLi": {
         "title": "名字里 · Naming Assistant",
-        "summary": "A Chinese naming decision assistant: React front end, Express API and GLM through an OpenAI-compatible protocol. Every response is tagged as model-generated, mixed or built-in, so a degraded answer is never presented as a real one. Includes per-client rate limiting and proxy-header hardening."
+        "summary": "A Chinese naming decision assistant: React front end, Express API and GLM through an OpenAI-compatible protocol. Every response is tagged as model-generated, mixed or built-in, so a degraded answer is never presented as a real one. Includes per-client rate limiting and proxy-header hardening.",
+        "details": {
+          "problem": "Naming is a frequent decision with very little information to go on, and a model can produce candidates — but when the model is unavailable, the user must not be left believing the result is real.",
+          "constraints": "Every result has to state its provenance; the endpoint must resist abuse; behind a reverse proxy, rate limiting must not be bypassable with a forged header.",
+          "judgment": "Degradation is labelled, never silently absorbed — responses carry source and degraded and the front end says so; X-Forwarded-For is untrusted by default and TRUST_PROXY is only enabled behind exactly one trusted proxy.",
+          "outcome": "With no API key it returns built-in demo data and never calls the model; rate limiting is 30 requests per client per 15 minutes; 14 API regression tests cover the field contract, 429s and forged proxy headers."
+        }
       },
       "freeMonitor": {
         "title": "FreeMonitor",
@@ -104,7 +121,7 @@
       },
       "webVideoSkill": {
         "title": "Web Video Presentation Skill",
-        "summary": "A method-driven agent skill that turns a script or article into a click-driven 16:9 web presentation built for screen recording. Each beat owns the whole stage, motion carries the narrative, and the progress UI stays hidden until hovered."
+        "summary": "A method-driven agent skill customised from the open-source ConardLi/garden-skills, turning a script or article into a click-driven 16:9 web presentation. The original work is in the workflow docs, outline validation scripts and typography tokens; the stage, themes and base components come from upstream."
       },
       "enterpriseDataHub": {
         "title": "Enterprise Data Hub",
