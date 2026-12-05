@@ -131,7 +131,7 @@
   },
   "contact": {
     "title": "Get in touch",
-    "statement": "I'm currently looking for full-time software engineering or machine learning opportunities. If you know of a position, have a question, or just want to say hi, email me at",
+    "statement": "I'm currently looking for full-time software engineering or AI application engineering opportunities. If you know of a position, have a question, or just want to say hi, email me at",
     "email": "vhjihuang{'@'}gmail.com",
     "openSource": "Source code",
     "builtWith": "Built with Vue 3, TypeScript and Vite"

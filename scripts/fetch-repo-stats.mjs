@@ -51,7 +51,7 @@ for (const name of repos) {
   snapshot[name] = {
     stars: repo.stargazers_count,
     forks: repo.forks_count,
-    updatedAt: repo.updated_at,
+    updatedAt: repo.pushed_at,
     homepage: safeHomepage(repo.homepage),
     languages: toShares(await get(`/repos/${USERNAME}/${name}/languages`))
   }

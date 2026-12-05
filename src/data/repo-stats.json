@@ -1,38 +1,30 @@
 {
-  "generatedAt": "2026-11-27T18:00:49.883Z",
+  "generatedAt": "2026-12-05T02:22:07.499Z",
   "repos": {
     "smart--sheet-mate": {
       "stars": 0,
       "forks": 0,
-      "updatedAt": "2026-07-05T07:31:19Z",
+      "updatedAt": "2026-12-05T01:49:39Z",
       "homepage": null,
       "languages": [
         {
           "name": "TypeScript",
-          "percentage": 97
+          "percentage": 92
+        },
+        {
+          "name": "JavaScript",
+          "percentage": 7
         },
         {
           "name": "CSS",
-          "percentage": 3
-        }
-      ]
-    },
-    "english-learning-app": {
-      "stars": 0,
-      "forks": 0,
-      "updatedAt": "2026-07-17T10:34:23Z",
-      "homepage": null,
-      "languages": [
-        {
-          "name": "TypeScript",
-          "percentage": 100
+          "percentage": 1
         }
       ]
     },
     "mingzi-li": {
       "stars": 0,
       "forks": 0,
-      "updatedAt": "2026-11-08T08:00:36Z",
+      "updatedAt": "2026-11-08T08:00:32Z",
       "homepage": "https://mingzi-li.vercel.app/",
       "languages": [
         {
@@ -49,10 +41,22 @@
         }
       ]
     },
+    "english-learning-app": {
+      "stars": 0,
+      "forks": 0,
+      "updatedAt": "2026-07-29T17:24:53Z",
+      "homepage": null,
+      "languages": [
+        {
+          "name": "TypeScript",
+          "percentage": 100
+        }
+      ]
+    },
     "freemonitor-app": {
       "stars": 0,
       "forks": 0,
-      "updatedAt": "2025-12-25T09:01:02Z",
+      "updatedAt": "2026-12-04T07:07:09Z",
       "homepage": "https://freemonitor-app-frontend.vercel.app/",
       "languages": [
         {
@@ -61,18 +65,18 @@
         },
         {
           "name": "JavaScript",
-          "percentage": 6
+          "percentage": 8
         },
         {
-          "name": "Python",
-          "percentage": 4
+          "name": "Shell",
+          "percentage": 1
         }
       ]
     },
     "web-video-skill": {
       "stars": 0,
       "forks": 0,
-      "updatedAt": "2026-05-20T23:35:39Z",
+      "updatedAt": "2026-12-05T01:49:44Z",
       "homepage": null,
       "languages": [
         {
@@ -92,7 +96,7 @@
     "enterprise-data-hub": {
       "stars": 0,
       "forks": 0,
-      "updatedAt": "2025-08-10T15:37:20Z",
+      "updatedAt": "2025-08-10T15:37:17Z",
       "homepage": null,
       "languages": [
         {

@@ -131,7 +131,7 @@
   },
   "contact": {
     "title": "联系方式",
-    "statement": "我目前正在寻找全职软件工程或机器学习方向的机会。如果你有合适的岗位、有想问的问题，或者只是想打个招呼，欢迎发邮件至",
+    "statement": "我目前正在寻找全职软件工程或 AI 应用工程方向的机会。如果你有合适的岗位、有想问的问题，或者只是想打个招呼，欢迎发邮件至",
     "email": "vhjihuang{'@'}gmail.com",
     "openSource": "查看源码",
     "builtWith": "基于 Vue 3、TypeScript 与 Vite 构建"
