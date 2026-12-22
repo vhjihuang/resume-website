@@ -11,11 +11,11 @@ const stats = repoStats.repos as RepoStatsMap
 </script>
 
 <template>
-  <section id="projects" class="scroll-mt-16 bg-surface-soft py-24">
+  <section id="projects" class="scroll-mt-16 bg-surface-soft py-16 md:py-24">
     <div class="mx-auto max-w-container px-6 sm:px-8">
       <div class="flex items-center gap-4">
         <span class="font-mono text-label tracking-[0.2em] text-ink-subtle">03</span>
-        <span class="h-px w-12 bg-ink/20 dark:bg-surface/20" aria-hidden="true" />
+        <span class="h-px w-12 bg-ink/20" aria-hidden="true" />
       </div>
 
       <div class="mt-6 flex flex-wrap items-end justify-between gap-6">
@@ -29,8 +29,9 @@ const stats = repoStats.repos as RepoStatsMap
 
       <div class="mt-12 grid gap-6 md:grid-cols-2">
         <ProjectCard
-          v-for="project in featuredProjects"
+          v-for="(project, index) in featuredProjects"
           :key="project.repo"
+          :no="String(index + 1).padStart(2, '0')"
           :project="project"
           :stats="stats[project.repo]"
         />

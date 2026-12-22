@@ -166,8 +166,8 @@ const contrastRatio = (foreground: string, background: string) => {
 }
 
 const READABLE_TARGETS = [
-  ['首屏主按钮', 'section#top a[href="#about-me"]'],
-  ['首屏邮箱按钮', 'section#top a[href^="mailto:"]'],
+  ['首屏主按钮', 'section#top a[href="#projects"]'],
+  ['首屏简历按钮', 'section#top a[download="resume.pdf"]'],
   ['导航标识', 'a[href="#top"]'],
   ['项目标题', '#projects article h3'],
   // 以下是小字号标签与正文，曾因 text-ink/30~45 与 dark:text-ink-faint 低于 AA

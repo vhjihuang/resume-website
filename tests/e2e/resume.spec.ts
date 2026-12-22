@@ -23,15 +23,21 @@ test.describe('首屏与导航', () => {
   test('社交链接都是可用的绝对地址', async ({ page }) => {
     await page.goto('/')
 
-    const links = page.locator('#top a[target="_blank"]')
-    await expect(links).toHaveCount(4)
+    const heroLinks = page.locator('#top a[target="_blank"]')
+    await expect(heroLinks).toHaveCount(2)
 
-    for (const href of await links.evaluateAll(nodes => nodes.map(node => node.getAttribute('href')))) {
+    for (const href of await heroLinks.evaluateAll(nodes => nodes.map(node => node.getAttribute('href')))) {
       expect(href).toMatch(/^https:\/\/[\w.-]+\/./)
     }
 
     await expect(page.locator(`#top a[href="${GITHUB_PROFILE}"]`)).toHaveCount(1)
     await expect(page.locator(`#top a[href="${LINKEDIN_PROFILE}"]`)).toHaveCount(1)
+
+    const footerSocials = page.locator('#contact ul a[target="_blank"]')
+    await expect(footerSocials).toHaveCount(2)
+    for (const href of await footerSocials.evaluateAll(nodes => nodes.map(node => node.getAttribute('href')))) {
+      expect(href).toMatch(/^https:\/\/[\w.-]+\/./)
+    }
   })
 
   test('顶部导航可以跳转到对应区块', async ({ page }) => {
@@ -131,8 +137,8 @@ test.describe('静态资源', () => {
   test('简历文件可下载', async ({ page }) => {
     await page.goto('/')
 
-    const link = page.locator('#about-me a[download="resume.pdf"]')
-    await expect(link).toHaveAttribute('href', /resume\.pdf$/)
+    await expect(page.locator('#top a[download="resume.pdf"]')).toHaveAttribute('href', /resume\.pdf$/)
+    await expect(page.locator('#about-me a[download="resume.pdf"]')).toHaveAttribute('href', /resume\.pdf$/)
 
     const response = await page.request.get('/resume.pdf')
     expect(response.status()).toBe(200)
@@ -169,7 +175,7 @@ test('页面加载过程中没有脚本错误', async ({ page }) => {
   expect(errors).toEqual([])
 })
 
-test('首屏打字机不会撑高容器、不产生布局位移', async ({ page }) => {
+test('首屏定位语首帧直出且不产生布局位移', async ({ page }) => {
   await page.addInitScript(() => {
     ;(window as unknown as { __cls: number }).__cls = 0
     new PerformanceObserver(list => {
@@ -180,31 +186,9 @@ test('首屏打字机不会撑高容器、不产生布局位移', async ({ page 
   })
 
   await page.goto('/')
-  const tagline = page.locator('p', { has: page.locator('.cursor') })
-  const mailto = page.locator('a[href^="mailto:"]').first()
-  await expect(tagline).toBeVisible()
+  const tagline = page.locator('#top p').nth(1)
+  await expect(tagline).toContainText('AI makes the judgment')
 
-  await page.waitForTimeout(200)
-  const early = { height: (await tagline.boundingBox())!.height, ctaY: (await mailto.boundingBox())!.y }
-
-  // 打字结束：动画文本长度 = 屏幕阅读器文案长度 + 光标
-  await page.waitForFunction(
-    () => {
-      const cursor = document.querySelector('.cursor')
-      const full = cursor?.closest('p')?.querySelector('.sr-only')?.textContent?.trim() ?? ''
-      return !!cursor?.parentElement && cursor.parentElement.textContent!.trim().length === full.length + 1
-    },
-    null,
-    { timeout: 25_000 }
-  )
-
-  const settled = { height: (await tagline.boundingBox())!.height, ctaY: (await mailto.boundingBox())!.y }
-
-  // 修复前实测：高度 36→72、CTA 下移 18px、CLS 0.33
-  expect(settled.height).toBe(early.height)
-  expect(settled.ctaY).toBeCloseTo(early.ctaY, 0)
-
-  // 打字时字形在固定盒子内重排会记入极小位移，撑行则会远超此阈值
   const cls: number = await page.evaluate(() => (window as unknown as { __cls: number }).__cls)
   expect(cls, `首屏累计布局位移 ${cls}`).toBeLessThan(0.05)
 })

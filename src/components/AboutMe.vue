@@ -8,35 +8,29 @@ const resumeUrl = `${import.meta.env.BASE_URL}resume.pdf`
 </script>
 
 <template>
-  <section id="about-me" class="scroll-mt-16 bg-surface-soft py-24">
+  <section id="about-me" class="scroll-mt-16 border-t border-ink/10 bg-surface-soft py-16 md:py-24">
     <div class="mx-auto max-w-container px-6 sm:px-8">
-      <div class="grid gap-8 md:grid-cols-[200px_minmax(0,1fr)] md:gap-16">
-        <div>
-          <div class="flex items-center gap-4">
-            <span class="font-mono text-label tracking-[0.2em] text-ink-subtle">01</span>
-            <span class="h-px w-12 bg-ink/20 dark:bg-surface/20" aria-hidden="true" />
-          </div>
-
-          <h2 class="mt-6 text-heading font-medium tracking-tight text-ink">
-            {{ t('about.title') }}
-          </h2>
-        </div>
-
-        <div>
-          <p class="max-w-[62ch] text-subtitle font-light leading-relaxed text-ink-muted">
-            {{ t('about.me') }}
-          </p>
-
-          <a
-            :href="resumeUrl"
-            download="resume.pdf"
-            class="mt-8 inline-flex items-center gap-2 rounded-full border border-ink/15 px-6 py-3 text-body text-ink transition-colors hover:border-ink/40 hover:bg-inverse-surface hover:text-inverse dark:border-ink/20 dark:hover:border-ink/50 dark:hover:bg-surface dark:hover:text-ink"
-          >
-            <AppIcon name="download" size="15" />
-            {{ t('resume') }}
-          </a>
-        </div>
+      <div class="flex items-center gap-4">
+        <span class="font-mono text-label tracking-[0.2em] text-ink-subtle">01</span>
+        <span class="h-px w-12 bg-ink/20" aria-hidden="true" />
       </div>
+
+      <h2 class="mt-6 text-heading font-medium tracking-tight text-ink">
+        {{ t('about.title') }}
+      </h2>
+
+      <p class="mt-6 max-w-[62ch] text-subtitle font-light leading-relaxed text-ink-muted">
+        {{ t('about.me') }}
+      </p>
+
+      <a
+        :href="resumeUrl"
+        download="resume.pdf"
+        class="mt-8 inline-flex items-center gap-2 rounded-full border border-ink/15 px-6 py-3 text-body text-ink transition-colors hover:border-ink/40 hover:bg-inverse-surface hover:text-inverse dark:border-ink/20 dark:hover:border-ink/50"
+      >
+        <AppIcon name="download" size="15" />
+        {{ t('resume') }}
+      </a>
     </div>
   </section>
 </template>

@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import AppIcon from '@/components/AppIcon.vue'
-import TypeWriter from '@/components/TypeWriter.vue'
 import type { IconName } from '@/assets/icons'
 import { useMyI18n } from '@/composables/useMyI18n'
 import { featuredProjects } from '@/data/projects'
 
 const { t } = useMyI18n()
+const resumeUrl = `${import.meta.env.BASE_URL}resume.pdf`
 
 const facts = computed(() => [
   { label: t('hero.stackLabel'), value: t('hero.stackValue') },
@@ -25,11 +25,7 @@ const indexCount = String(projectIndex.length).padStart(2, '0')
 
 const socialLinks: { icon: IconName; url: string; label: string }[] = [
   { icon: 'github', url: 'https://github.com/vhjihuang', label: 'GitHub' },
-  { icon: 'linkedin', url: 'https://www.linkedin.com/in/vhjihuang', label: 'LinkedIn' },
-  { icon: 'facebook', url: 'https://www.facebook.com/profile.php?id=61573768566491', label: 'Facebook' },
-  { icon: 'discord', url: 'https://discord.gg/FY9nY2ChUf', label: 'Discord' },
-  // 暂未开通，url 留空的条目不会渲染，开通后填上地址即可
-  { icon: 'instagram', url: '', label: 'Instagram' }
+  { icon: 'linkedin', url: 'https://www.linkedin.com/in/vhjihuang', label: 'LinkedIn' }
 ]
 
 const visibleSocialLinks = computed(() => socialLinks.filter(link => link.url))
@@ -38,9 +34,9 @@ const visibleSocialLinks = computed(() => socialLinks.filter(link => link.url))
 <template>
   <section
     id="top"
-    class="flex min-h-[100svh] items-center bg-surface-soft text-ink"
+    class="flex items-center bg-surface text-ink lg:min-h-[100svh]"
   >
-    <div class="mx-auto w-full max-w-container px-6 py-16 sm:px-8">
+    <div class="mx-auto w-full max-w-container px-6 pb-16 pt-24 sm:px-8 lg:py-16">
       <div class="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-center lg:gap-24">
         <div>
           <p class="font-mono text-label uppercase tracking-[0.22em] text-ink-subtle">
@@ -52,22 +48,23 @@ const visibleSocialLinks = computed(() => socialLinks.filter(link => link.url))
           </h1>
 
           <p class="mt-6 max-w-[32ch] text-display font-light text-ink/70 dark:text-ink/65">
-            <TypeWriter text="personal.tagline" :speed="45" />
+            {{ t('personal.tagline') }}
           </p>
 
           <div class="mt-8 flex flex-wrap items-center gap-3">
             <a
-              href="#about-me"
+              href="#projects"
               class="rounded-full bg-inverse-surface px-6 py-3 text-body font-medium text-inverse transition-transform hover:-translate-y-1"
             >
-              {{ t('getToKnowMe') }}
+              {{ t('actions.viewProjects') }}
             </a>
             <a
-              :href="`mailto:${t('contact.email')}`"
+              :href="resumeUrl"
+              download="resume.pdf"
               class="inline-flex items-center gap-2 rounded-full border border-ink/20 px-6 py-3 text-body text-ink/75 transition-colors hover:border-ink/50 hover:text-ink dark:border-ink/25"
             >
-              <AppIcon name="mail" size="16" />
-              {{ t('contact.email') }}
+              <AppIcon name="download" size="15" />
+              {{ t('actions.downloadResume') }}
             </a>
           </div>
 
@@ -84,10 +81,20 @@ const visibleSocialLinks = computed(() => socialLinks.filter(link => link.url))
                 <AppIcon :name="link.icon" size="17" />
               </a>
             </li>
+            <li>
+              <a
+                :href="`mailto:${t('contact.email')}`"
+                :aria-label="t('contact.email')"
+                :title="t('contact.email')"
+                class="flex h-control-lg w-control-lg items-center justify-center rounded-full border border-ink/15 text-ink/60 transition-[transform,color,border-color] hover:-translate-y-1 hover:border-ink/40 hover:text-ink"
+              >
+                <AppIcon name="mail" size="17" />
+              </a>
+            </li>
           </ul>
 
           <dl
-            class="mt-16 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-ink/10 pt-6 sm:grid-cols-3"
+            class="mt-12 grid grid-cols-1 gap-x-6 gap-y-4 border-t border-ink/10 pt-6 sm:grid-cols-3 lg:mt-16"
           >
             <div v-for="fact in facts" :key="fact.label">
               <dt class="font-mono text-label uppercase tracking-[0.18em] text-ink-subtle">
@@ -101,7 +108,7 @@ const visibleSocialLinks = computed(() => socialLinks.filter(link => link.url))
         </div>
 
         <aside
-          class="rounded-lg border border-ink/10 bg-surface/70 p-6 dark:bg-ink/[0.04]"
+          class="rounded-lg border border-ink/10 bg-surface-soft/70 p-6 dark:bg-surface-soft"
           :aria-label="t('hero.indexLabel')"
         >
           <div class="flex items-baseline justify-between">

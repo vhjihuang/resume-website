@@ -6,6 +6,7 @@ import type { RepoStats } from '@/types'
 import { useMyI18n } from '@/composables/useMyI18n'
 
 const props = defineProps<{
+  no: string
   project: FeaturedProject
   stats?: RepoStats
 }>()
@@ -45,15 +46,9 @@ const updatedAt = computed(() => {
       <h3 class="text-title font-medium tracking-tight text-ink">
         {{ title }}
       </h3>
-      <a
-        :href="repoUrl"
-        target="_blank"
-        rel="noopener noreferrer"
-        :aria-label="`${title} — ${t('actions.viewRepo')}`"
-        class="shrink-0 text-ink-faint transition-colors hover:text-ink dark:text-ink-subtle"
-      >
-        <AppIcon name="github" size="17" />
-      </a>
+      <span class="shrink-0 font-mono text-label tabular-nums text-ink-subtle">
+        {{ no }}
+      </span>
     </div>
 
     <p class="mt-3 text-body leading-relaxed text-ink-muted">
@@ -66,13 +61,13 @@ const updatedAt = computed(() => {
 
     <dl
       v-if="detailFields.length"
-      class="mt-6 grid gap-x-8 gap-y-6 border-t border-ink/10 pt-6 sm:grid-cols-2"
+      class="mt-4 grid gap-x-6 gap-y-4 border-t border-ink/10 pt-4 sm:grid-cols-2"
     >
       <div v-for="field in detailFields" :key="field.key">
         <dt class="font-mono text-label uppercase tracking-[0.18em] text-ink-subtle">
           {{ field.label }}
         </dt>
-        <dd class="mt-2 text-body leading-relaxed text-ink-muted">
+        <dd class="mt-1 text-note leading-relaxed text-ink-muted">
           {{ field.value }}
         </dd>
       </div>

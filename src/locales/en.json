@@ -11,7 +11,9 @@
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "viewRepo": "Repository",
-    "viewSite": "Live site"
+    "viewSite": "Live site",
+    "viewProjects": "View projects",
+    "downloadResume": "Download resume"
   },
   "name": "Haojie Huang",
   "role": "Frontend Engineer",
@@ -27,7 +29,6 @@
   "personal": {
     "tagline": "AI makes the judgment, code holds the boundary — only tools whose output can be verified."
   },
-  "getToKnowMe": "Get to know me",
   "resume": "Resume",
   "about": {
     "title": "About me",
@@ -43,7 +44,7 @@
     "items": {
       "vueTs": {
         "name": "Vue 3 / TypeScript",
-        "detail": "Complex tables, drag-and-drop mapping, typed API layers"
+        "detail": "Complex tables, field mapping, typed API layers"
       },
       "dataUi": {
         "name": "Data-dense UI",
@@ -93,12 +94,12 @@
     "items": {
       "smartSheetMate": {
         "title": "Smart Sheet Mate",
-        "summary": "A local-first desktop tool that maps messy Excel exports onto standardized templates. The judgment rules live in SKILL.md and are handed to the model, and the export is a minimal edit that preserves the template's format and styles; the model is optional and only table structure plus masked samples ever leave the machine.",
+        "summary": "Local-first Excel mapper that cleans messy exports into standard templates while preserving styles and keeping sensitive data local.",
         "details": {
-          "problem": "Teachers must clean messy source sheets and fill them into a fixed school template. Copy-pasting by hand is error-prone, and student data cannot be handed to just any online tool.",
-          "constraints": "The export must keep the template's original format and container; long numbers such as IDs and student numbers must not be swallowed by scientific notation; the model is an opt-in extra with a user-supplied key and defaults to a cloud endpoint, so only table structure and masked samples may leave the machine.",
-          "judgment": "No promise of \"any template, automatically\" — headers are suggested and confirmed by a person; the judgment rules live in SKILL.md as the system prompt instead of in code; the export never rewrites the whole package, and a formula-bearing .xls is blocked rather than guessed at.",
-          "outcome": ".xlsx only replaces the target sheet XML and verifies that formulas, merges, data validation and conditional formatting survived; .xls is rewritten at BIFF record level and inherits the original styles; existing cells are backed up before an overwrite and conflicts keep the original value; a template fingerprint must match before it is reused."
+          "problem": "Teachers hand-copy messy sheets into fixed school templates, which is error-prone while student data cannot go to online tools.",
+          "constraints": "Exports must keep original styles and long-ID precision; the optional cloud model may only see schema and masked samples.",
+          "judgment": "Suggest headers with human confirmation; keep judgment rules in SKILL.md; edit minimally and block formula-bearing .xls files.",
+          "outcome": "Patches .xlsx sheet XML with formula/merge/style checks and rewrites .xls at BIFF level; auto-backs up before overwrite and verifies template fingerprints."
         }
       },
       "englishLearning": {
@@ -107,12 +108,12 @@
       },
       "mingziLi": {
         "title": "名字里 · Naming Assistant",
-        "summary": "A Chinese naming decision assistant: React front end, Express API and GLM through an OpenAI-compatible protocol. Every response is tagged as model-generated, mixed or built-in, so a degraded answer is never presented as a real one. Includes per-client rate limiting and proxy-header hardening.",
+        "summary": "Chinese naming assistant MVP (React + Express + GLM) where every response labels its provenance so degraded output is never passed off as real.",
         "details": {
-          "problem": "Naming is a frequent decision with very little information to go on, and a model can produce candidates — but when the model is unavailable, the user must not be left believing the result is real.",
-          "constraints": "Every result has to state its provenance; the endpoint must resist abuse; behind a reverse proxy, rate limiting must not be bypassable with a forged header.",
-          "judgment": "Degradation is labelled, never silently absorbed — responses carry source and degraded and the front end says so; X-Forwarded-For is untrusted by default and TRUST_PROXY is only enabled behind exactly one trusted proxy.",
-          "outcome": "With no API key it returns built-in demo data and never calls the model; rate limiting is 30 requests per client per 15 minutes; 14 API regression tests cover the field contract, 429s and forged proxy headers."
+          "problem": "Models help generate naming candidates, but when unavailable, users must never mistake fallback output for live model results.",
+          "constraints": "Every response must state its source; endpoints need rate limiting that cannot be bypassed with forged proxy headers.",
+          "judgment": "Tag every payload with source and degraded flags for transparent UI; untrust X-Forwarded-For by default and gate TRUST_PROXY behind one trusted proxy.",
+          "outcome": "Returns built-in demo data with no API key; enforces 30 req / 15 min per client; 14 regression tests cover contracts, 429s and spoofed headers."
         }
       },
       "freeMonitor": {

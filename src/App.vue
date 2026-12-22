@@ -5,10 +5,16 @@ import Contact from '@/components/Contact.vue'
 import Projects from '@/components/Projects.vue'
 import Skills from '@/components/Skills.vue'
 import TopMenu from '@/components/TopMenu.vue'
+import type { IconName } from '@/assets/icons'
 import { useMyI18n } from '@/composables/useMyI18n'
 
 const { t } = useMyI18n()
 const year = new Date().getFullYear()
+
+const footerSocialLinks: { icon: IconName; url: string; label: string }[] = [
+  { icon: 'facebook', url: 'https://www.facebook.com/profile.php?id=61573768566491', label: 'Facebook' },
+  { icon: 'discord', url: 'https://discord.gg/FY9nY2ChUf', label: 'Discord' }
+]
 </script>
 
 <template>
@@ -23,10 +29,10 @@ const year = new Date().getFullYear()
     </main>
 
     <footer id="contact" class="scroll-mt-16 border-t border-ink/10 bg-surface">
-      <div class="mx-auto max-w-container px-6 py-24 sm:px-8">
+      <div class="mx-auto max-w-container px-6 py-16 sm:px-8 md:py-24">
         <div class="flex items-center gap-4">
           <span class="font-mono text-label tracking-[0.2em] text-ink-subtle">04</span>
-          <span class="h-px w-12 bg-ink/20 dark:bg-surface/20" aria-hidden="true" />
+          <span class="h-px w-12 bg-ink/20" aria-hidden="true" />
         </div>
 
         <h2 class="mt-6 text-heading font-medium tracking-tight">
@@ -42,6 +48,20 @@ const year = new Date().getFullYear()
             {{ t('contact.email') }}
           </a>
         </p>
+
+        <ul class="mt-6 flex flex-wrap items-center gap-4 text-body text-ink-subtle">
+          <li v-for="link in footerSocialLinks" :key="link.label">
+            <a
+              :href="link.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 transition-colors hover:text-ink"
+            >
+              <AppIcon :name="link.icon" size="15" />
+              {{ link.label }}
+            </a>
+          </li>
+        </ul>
 
         <div class="mt-16 flex flex-col gap-4 border-t border-ink/5 pt-8 text-body text-ink-subtle sm:flex-row sm:items-center sm:justify-between dark:border-ink/10">
           <p>© {{ year }} {{ t('name') }}</p>
