@@ -12,6 +12,8 @@
     "closeMenu": "关闭菜单",
     "viewRepo": "仓库",
     "viewSite": "在线访问",
+    "viewAdmin": "后台演示",
+    "viewApi": "API 文档",
     "viewProjects": "查看项目",
     "downloadResume": "下载简历"
   },
@@ -19,7 +21,7 @@
   "role": "前端工程师",
   "hero": {
     "stackLabel": "技术栈",
-    "stackValue": "Vue 3 · TypeScript · Node.js",
+    "stackValue": "TypeScript · Next.js · Vue 3 · Node.js",
     "focusLabel": "当前在做",
     "focusValue": "AI 工具的判断层与验收边界",
     "statusLabel": "状态",
@@ -68,11 +70,11 @@
       },
       "nodeApi": {
         "name": "Node.js API",
-        "detail": "Express、NestJS、JWT + Refresh Token"
+        "detail": "Hono / oRPC、Express、Better Auth 与 CASL RBAC"
       },
       "dataRealtime": {
         "name": "数据与实时",
-        "detail": "PostgreSQL、WebSocket、Docker 部署"
+        "detail": "PostgreSQL、Drizzle ORM、Redis / BullMQ、WebSocket"
       },
       "dataBoundary": {
         "name": "数据边界",
@@ -92,6 +94,17 @@
       "outcome": "结果"
     },
     "items": {
+      "threeRCms": {
+        "title": "全栈 CMS 与文档平台",
+        "summary": "已上线运行的 TypeScript Monorepo 全栈平台：集成 MDX 文档手册、博客、论坛与中后台管理，支持模块化启停与只读演示门禁。",
+        "meta": "只读后台演示：demo / Demo{'@'}2026（写操作由服务端统一拦截）",
+        "details": {
+          "problem": "中后台与文档站常面临模块耦合重、权限边界散落、开发态到生产上线缺少可验证闭环的问题。",
+          "constraints": "Web 与 Server 严格通过 oRPC 契约隔离；可选业务模块需支持后台按拓扑依赖启停；公网演示后台须防篡改。",
+          "judgment": "以中央模块注册表驱动代理门禁与 OpenAPI 同步；服务端内网直连预取并做请求级 QueryClient 隔离；写操作在演示角色下统一返回 403。",
+          "outcome": "已通过 PM2 + Cloudflare 公网稳定运行，配套跨子域安全 Cookie、/healthz 与 /readyz 联合探针、每日定时备份及失败自动回滚脚本。"
+        }
+      },
       "smartSheetMate": {
         "title": "智能表格助手",
         "summary": "本地优先的 Excel 映射工具：将杂乱源表清洗填入标准模板，保留原表格式且敏感数据不出本机。",
@@ -108,25 +121,15 @@
       },
       "mingziLi": {
         "title": "名字里 · 起名决策辅助",
-        "summary": "中文起名决策辅助 MVP（React + Express + GLM），所有结果显式标注来源，降级不伪装成真实模型输出。",
-        "details": {
-          "problem": "起名决策信息量低，模型可辅助生成候选；但模型不可用时不能让用户误以为拿到的是真实输出。",
-          "constraints": "每条结果必须标明来源；接口防刷，且反向代理场景下限流不能被伪造请求头绕过。",
-          "judgment": "响应显式带 source 与 degraded 字段，前端照实展示；默认不信任 X-Forwarded-For，仅单层可信反代开启 TRUST_PROXY。",
-          "outcome": "无 Key 时直接返回内置演示数据；单客户端 15 分钟限流 30 次；14 条接口回归测试覆盖契约、429 与伪造代理头。"
-        }
+        "summary": "中文起名决策辅助 MVP（React + Express + GLM），响应显式标注来源与降级状态，含客户端限流、代理头防伪造与 14 条接口回归测试。"
       },
       "freeMonitor": {
         "title": "FreeMonitor 设备监控",
-        "summary": "全栈设备监控系统，monorepo 结构：Next.js 前端、NestJS 后端与共享类型/组件包，由 Turborepo 管理。包含 WebSocket 实时指标、告警、JWT + Refresh Token 认证、PostgreSQL 持久化与 Docker 部署。"
+        "summary": "全栈设备监控 Monorepo（Turborepo）：Next.js 仪表盘、Hono API、Drizzle ORM、PostgreSQL 与 Socket.IO 实时指标推送，使用 better-auth 鉴权。"
       },
       "webVideoSkill": {
         "title": "网页视频演示 Skill",
         "summary": "基于开源项目 ConardLi/garden-skills 定制的方法驱动 agent skill，把脚本或文章转成可逐次点击推进的 16:9 网页演示。原创部分集中在协作流程文档、大纲校验脚本与排版令牌；舞台、主题与基础组件沿用上游。"
-      },
-      "enterpriseDataHub": {
-        "title": "企业数据中台",
-        "summary": "基于 Vue 3 + TypeScript 的数据管理平台，包含用户、产品与订单模块。按功能域组织目录，每个 feature 拥有自己的类型化 API 层与 Pinia store，公共 UI 与业务组件分离。"
       }
     }
   },

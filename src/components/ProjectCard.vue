@@ -15,7 +15,8 @@ const { t, locale } = useMyI18n()
 
 const title = computed(() => t(`projects.items.${props.project.key}.title`))
 const summary = computed(() => t(`projects.items.${props.project.key}.summary`))
-const repoUrl = computed(() => getRepoUrl(props.project.repo))
+const repoUrl = computed(() => (props.project.repo ? getRepoUrl(props.project.repo) : null))
+const extraLinks = computed(() => props.project.links ?? [])
 
 const detailFields = computed(() => {
   if (!props.project.featured) return []
@@ -75,14 +76,16 @@ const updatedAt = computed(() => {
 
     <div class="mt-auto">
       <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 text-label text-ink-subtle">
+        <span v-if="project.metaKey">{{ t(project.metaKey) }}</span>
         <span v-if="languages.length">
           {{ languages.map(language => `${language.name} ${language.percentage}%`).join(' · ') }}
         </span>
         <span v-if="updatedAt">{{ t('projects.updated') }} {{ updatedAt }}</span>
       </div>
 
-      <div class="mt-4 flex items-center gap-4 border-t border-ink/5 pt-4 text-body dark:border-ink/10">
+      <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-ink/5 pt-4 text-body dark:border-ink/10">
         <a
+          v-if="repoUrl"
           :href="repoUrl"
           target="_blank"
           rel="noopener noreferrer"
@@ -99,6 +102,17 @@ const updatedAt = computed(() => {
           class="inline-flex items-center gap-2 text-ink-muted transition-colors hover:text-ink"
         >
           {{ t('actions.viewSite') }}
+          <AppIcon name="external" size="11" />
+        </a>
+        <a
+          v-for="link in extraLinks"
+          :key="link.url"
+          :href="link.url"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 text-ink-muted transition-colors hover:text-ink"
+        >
+          {{ t(link.labelKey) }}
           <AppIcon name="external" size="11" />
         </a>
       </div>

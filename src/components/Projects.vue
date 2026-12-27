@@ -30,10 +30,10 @@ const stats = repoStats.repos as RepoStatsMap
       <div class="mt-12 grid gap-6 md:grid-cols-2">
         <ProjectCard
           v-for="(project, index) in featuredProjects"
-          :key="project.repo"
+          :key="project.key"
           :no="String(index + 1).padStart(2, '0')"
           :project="project"
-          :stats="stats[project.repo]"
+          :stats="project.repo ? stats[project.repo] : undefined"
         />
       </div>
     </div>

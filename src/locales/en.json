@@ -12,6 +12,8 @@
     "closeMenu": "Close menu",
     "viewRepo": "Repository",
     "viewSite": "Live site",
+    "viewAdmin": "Admin demo",
+    "viewApi": "API docs",
     "viewProjects": "View projects",
     "downloadResume": "Download resume"
   },
@@ -19,7 +21,7 @@
   "role": "Frontend Engineer",
   "hero": {
     "stackLabel": "Stack",
-    "stackValue": "Vue 3 · TypeScript · Node.js",
+    "stackValue": "TypeScript · Next.js · Vue 3 · Node.js",
     "focusLabel": "Currently",
     "focusValue": "The judgment layer and verification boundaries of AI tools",
     "statusLabel": "Availability",
@@ -68,11 +70,11 @@
       },
       "nodeApi": {
         "name": "Node.js APIs",
-        "detail": "Express, NestJS, JWT with refresh tokens"
+        "detail": "Hono / oRPC, Express, Better Auth and CASL RBAC"
       },
       "dataRealtime": {
         "name": "Data & realtime",
-        "detail": "PostgreSQL, WebSocket, Docker deployment"
+        "detail": "PostgreSQL, Drizzle ORM, Redis / BullMQ, WebSocket"
       },
       "dataBoundary": {
         "name": "Data boundaries",
@@ -92,6 +94,17 @@
       "outcome": "Outcome"
     },
     "items": {
+      "threeRCms": {
+        "title": "Full-Stack CMS & Docs Platform",
+        "summary": "Production TypeScript monorepo combining MDX manuals, blog, forum and admin console with toggleable modules and a read-only demo gate.",
+        "meta": "Read-only admin demo: demo / Demo{'@'}2026 (writes blocked server-side)",
+        "details": {
+          "problem": "Content platforms and admin panels often suffer from tightly coupled modules, scattered auth checks and fragile dev-to-prod handoffs.",
+          "constraints": "Keep Web and Server isolated via oRPC contracts; toggle optional modules safely with dependency checks; protect the public demo console from tampering.",
+          "judgment": "Drive proxy gates and dynamic OpenAPI from a central module registry; isolate SSR prefetch QueryClient per request; enforce 403 on all demo write routes.",
+          "outcome": "Live via PM2 + Cloudflare with cross-subdomain secure cookies, /healthz & /readyz probes, daily backups and automated rollback scripts."
+        }
+      },
       "smartSheetMate": {
         "title": "Smart Sheet Mate",
         "summary": "Local-first Excel mapper that cleans messy exports into standard templates while preserving styles and keeping sensitive data local.",
@@ -108,25 +121,15 @@
       },
       "mingziLi": {
         "title": "名字里 · Naming Assistant",
-        "summary": "Chinese naming assistant MVP (React + Express + GLM) where every response labels its provenance so degraded output is never passed off as real.",
-        "details": {
-          "problem": "Models help generate naming candidates, but when unavailable, users must never mistake fallback output for live model results.",
-          "constraints": "Every response must state its source; endpoints need rate limiting that cannot be bypassed with forged proxy headers.",
-          "judgment": "Tag every payload with source and degraded flags for transparent UI; untrust X-Forwarded-For by default and gate TRUST_PROXY behind one trusted proxy.",
-          "outcome": "Returns built-in demo data with no API key; enforces 30 req / 15 min per client; 14 regression tests cover contracts, 429s and spoofed headers."
-        }
+        "summary": "Chinese naming assistant MVP (React + Express + GLM) with explicit provenance and degradation tags, per-client rate limiting, proxy-header hardening and 14 API regression tests."
       },
       "freeMonitor": {
         "title": "FreeMonitor",
-        "summary": "A full-stack device monitoring monorepo — Next.js dashboard, NestJS API and shared type/UI packages managed with Turborepo. Real-time metrics over WebSocket, alerting, JWT with refresh tokens, PostgreSQL persistence and Docker deployment."
+        "summary": "Full-stack device monitoring monorepo (Turborepo): Next.js dashboard, Hono API, Drizzle ORM, PostgreSQL and Socket.IO realtime metrics with better-auth."
       },
       "webVideoSkill": {
         "title": "Web Video Presentation Skill",
         "summary": "A method-driven agent skill customised from the open-source ConardLi/garden-skills, turning a script or article into a click-driven 16:9 web presentation. The original work is in the workflow docs, outline validation scripts and typography tokens; the stage, themes and base components come from upstream."
-      },
-      "enterpriseDataHub": {
-        "title": "Enterprise Data Hub",
-        "summary": "A Vue 3 + TypeScript data management platform with user, product and order modules. Feature-based structure, a typed API layer and Pinia stores per feature, with shared UI and domain components kept separate."
       }
     }
   },

@@ -4,7 +4,7 @@ const GITHUB_PROFILE = 'https://github.com/vhjihuang'
 const LINKEDIN_PROFILE = 'https://www.linkedin.com/in/vhjihuang'
 
 // 数据源里应当出现的仓库，作为独立于实现的黄金值
-const EXPECTED_REPOS = ['smart--sheet-mate', 'english-learning-app', 'freemonitor-app']
+const EXPECTED_REPOS = ['smart-sheet-mate', 'english-learning-app', 'freemonitor-app']
 
 test.describe('首屏与导航', () => {
   test('首屏渲染姓名与角色', async ({ page }) => {
@@ -104,6 +104,10 @@ test.describe('项目区', () => {
       expect(await cards.count()).toBeGreaterThanOrEqual(EXPECTED_REPOS.length)
     }).toPass({ timeout: 30_000 })
 
+    await expect(page.locator('#project-threeRCms a[href="https://3r.vhjihuang.com"]')).toBeVisible()
+    await expect(page.locator('#project-threeRCms a[href="https://3r.vhjihuang.com/admin/auth/login"]')).toBeVisible()
+    await expect(page.locator('#project-threeRCms a[href="https://3r-api.vhjihuang.com/api-reference"]')).toBeVisible()
+
     for (const repo of EXPECTED_REPOS) {
       await expect(page.locator(`#projects a[href="${GITHUB_PROFILE}/${repo}"]`).first()).toBeVisible()
     }
@@ -126,9 +130,9 @@ test.describe('项目区', () => {
 
     await page.goto('/')
 
-    await expect(page.locator('#projects article').first()).toBeVisible()
+    await expect(page.locator('#project-smartSheetMate')).toBeVisible()
     // 语言占比来自构建期快照：API 被拦截时仍必须渲染出来
-    await expect(page.locator('#projects article').first().getByText(/TypeScript \d+%/)).toBeVisible()
+    await expect(page.locator('#project-smartSheetMate').getByText(/TypeScript \d+%/)).toBeVisible()
     expect(external, `运行时发起了外网请求：\n${external.join('\n')}`).toEqual([])
   })
 })

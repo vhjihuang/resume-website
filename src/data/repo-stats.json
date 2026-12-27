@@ -1,7 +1,7 @@
 {
   "generatedAt": "2026-12-05T02:22:07.499Z",
   "repos": {
-    "smart--sheet-mate": {
+    "smart-sheet-mate": {
       "stars": 0,
       "forks": 0,
       "updatedAt": "2026-12-05T01:49:39Z",
@@ -90,26 +90,6 @@
         {
           "name": "Shell",
           "percentage": 22
-        }
-      ]
-    },
-    "enterprise-data-hub": {
-      "stars": 0,
-      "forks": 0,
-      "updatedAt": "2025-08-10T15:37:17Z",
-      "homepage": null,
-      "languages": [
-        {
-          "name": "Vue",
-          "percentage": 51
-        },
-        {
-          "name": "TypeScript",
-          "percentage": 44
-        },
-        {
-          "name": "CSS",
-          "percentage": 3
         }
       ]
     }
