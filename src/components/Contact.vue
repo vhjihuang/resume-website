@@ -27,8 +27,6 @@ const socialLinks: { icon: IconName; url: string; label: string }[] = [
   { icon: 'github', url: 'https://github.com/vhjihuang', label: 'GitHub' },
   { icon: 'linkedin', url: 'https://www.linkedin.com/in/vhjihuang', label: 'LinkedIn' }
 ]
-
-const visibleSocialLinks = computed(() => socialLinks.filter(link => link.url))
 </script>
 
 <template>
@@ -69,7 +67,7 @@ const visibleSocialLinks = computed(() => socialLinks.filter(link => link.url))
           </div>
 
           <ul class="mt-12 flex items-center gap-3">
-            <li v-for="link in visibleSocialLinks" :key="link.label">
+            <li v-for="link in socialLinks" :key="link.label">
               <a
                 :href="link.url"
                 target="_blank"

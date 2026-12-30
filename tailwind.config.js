@@ -18,7 +18,7 @@ export default {
       24: 'var(--space-24)',
     },
     extend: {
-      // 控件尺寸与骨架高度不参与间距刻度，单独定义
+      // 控件尺寸不参与间距刻度，单独定义
       width: {
         control: '36px',
         'control-lg': '40px',
@@ -26,7 +26,6 @@ export default {
       height: {
         control: '36px',
         'control-lg': '40px',
-        skeleton: '256px',
       },
       minWidth: {
         control: '36px',
@@ -67,23 +66,12 @@ export default {
           DEFAULT: 'rgb(var(--inverse) / <alpha-value>)',
           surface: 'rgb(var(--inverse-surface) / <alpha-value>)',
         },
-        line: {
-          DEFAULT: 'rgb(var(--line) / <alpha-value>)',
-          strong: 'rgb(var(--line-strong) / <alpha-value>)',
-        },
         // 强调色目前只用于键盘焦点环，没有 hover / subtle 状态
         accent: 'rgb(var(--accent) / <alpha-value>)',
       },
-      // 版面宽度：整站容器 / 长文正文
+      // 版面宽度：整站容器
       maxWidth: {
         container: '1200px',
-        content: '720px',
-      },
-      // 阴影：只给浮层用，卡片一律用边框
-      boxShadow: {
-        'float-sm': '0 1px 2px rgba(0, 0, 0, 0.06)',
-        'float-md': '0 4px 12px rgba(0, 0, 0, 0.08)',
-        'float-lg': '0 8px 24px rgba(0, 0, 0, 0.10)',
       },
     },
   },

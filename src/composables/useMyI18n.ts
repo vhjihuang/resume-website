@@ -1,24 +1,19 @@
 import { useI18n } from 'vue-i18n'
-import type { Locale } from '@/plugins/i18n'
-
-const STORAGE_KEY = 'locale'
+import { applyDocumentLang, LOCALE_STORAGE_KEY, type Locale } from '@/plugins/i18n'
 
 export function useMyI18n() {
   const { t, locale } = useI18n({ useScope: 'global' })
 
-  function setLocale(next: Locale) {
+  function toggleLocale() {
+    const next: Locale = locale.value === 'zh' ? 'en' : 'zh'
     locale.value = next
-    document.documentElement.lang = next === 'zh' ? 'zh-CN' : 'en'
+    applyDocumentLang(next)
     try {
-      localStorage.setItem(STORAGE_KEY, next)
+      localStorage.setItem(LOCALE_STORAGE_KEY, next)
     } catch {
       // 存储不可用时仅影响持久化
     }
   }
 
-  function toggleLocale() {
-    setLocale(locale.value === 'zh' ? 'en' : 'zh')
-  }
-
-  return { t, locale, setLocale, toggleLocale }
+  return { t, locale, toggleLocale }
 }

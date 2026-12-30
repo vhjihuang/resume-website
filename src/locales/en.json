@@ -86,7 +86,6 @@
     "title": "Selected Projects",
     "intro": "A few projects I keep coming back to. Stats are refreshed at build time.",
     "updated": "Updated",
-    "languages": "Languages",
     "detailLabels": {
       "problem": "Problem",
       "constraints": "Constraints",

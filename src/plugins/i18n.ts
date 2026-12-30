@@ -5,11 +5,11 @@ import zh from '@/locales/zh.json'
 export const SUPPORTED_LOCALES = ['en', 'zh'] as const
 export type Locale = (typeof SUPPORTED_LOCALES)[number]
 
-const STORAGE_KEY = 'locale'
+export const LOCALE_STORAGE_KEY = 'locale'
 
 function detectLocale(): Locale {
   try {
-    const stored = localStorage.getItem(STORAGE_KEY)
+    const stored = localStorage.getItem(LOCALE_STORAGE_KEY)
     if (stored && (SUPPORTED_LOCALES as readonly string[]).includes(stored)) {
       return stored as Locale
     }
@@ -19,7 +19,7 @@ function detectLocale(): Locale {
   return navigator.language.toLowerCase().startsWith('zh') ? 'zh' : 'en'
 }
 
-function applyDocumentLang(locale: Locale) {
+export function applyDocumentLang(locale: Locale) {
   document.documentElement.lang = locale === 'zh' ? 'zh-CN' : 'en'
 }
 

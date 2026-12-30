@@ -86,7 +86,6 @@
     "title": "项目",
     "intro": "几个我反复在做的项目，下面的数据在构建时取自 GitHub。",
     "updated": "更新于",
-    "languages": "语言",
     "detailLabels": {
       "problem": "问题",
       "constraints": "约束",
